@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Awdry. Broadsheet.</title>
+<meta name="description" content="Tom Awdry: 2nd Line Helpdesk Engineer. Microsoft 365, Azure, Windows Server, networking.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/CommitMono-VF.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Commit Mono"; src: url("../fonts/CommitMono-VF.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+  :root {
+    --bg: #c4c4c4; --fg: #111111; --mid: #4a4a4a;
+    /* dithered fills, after commitmono.com: 25 / 50 / 75 % of the text colour */
+    --d25: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d50: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%, var(--fg) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d75: repeating-conic-gradient(transparent 0% 25%, var(--fg) 0% 100%) 1px .5px / 2px 2px;
+    --step: 38ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Commit Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-feature-settings: "ss01", "ss03", "ss04", "ss05";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--mid); color: var(--fg); }
+
+  /* links and highlights: dithered, then denser on hover, solid when pressed */
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { background: var(--d25); text-decoration: none; }
+  a:active, a:focus-visible { background: var(--fg); color: var(--bg); text-decoration: none; outline: none; }
+  .hl { background: var(--d25); padding: 0 1px; }
+  .inv { background: var(--fg); color: var(--bg); padding: 0 2px; }
+  .key { display: inline-block; border: 1px solid currentColor; padding: 0 .4ch; line-height: 1.2; margin: 0 .6ch .3em 0; white-space: nowrap; }
+
+  /* terminal-style load: a short "Loading..." then lines print top to bottom */
+  .boot { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; background: var(--bg); color: var(--fg);
+          font-size: 13px; animation: hide 0s 420ms forwards; pointer-events: none; }
+  .boot span::after { content: "..."; animation: dots 400ms steps(1) infinite; }
+  [data-r] { visibility: hidden; animation: show 0s calc(420ms + var(--i) * var(--step)) forwards; }
+  @keyframes show { to { visibility: visible; } }
+  @keyframes hide { to { visibility: hidden; } }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .boot { display: none; } [data-r] { visibility: visible; animation: none; } html { scroll-behavior: auto; }
+  }
+  .tag { position: fixed; right: 12px; bottom: 10px; z-index: 40; font-size: 11px; line-height: 15px; padding: 2px 6px;
+         background: var(--bg); color: var(--fg); border: 1px solid var(--fg); }
+  @media print {
+    .boot, .tag { display: none; } [data-r] { visibility: visible; animation: none; }
+    html, body { background: #fff; }
+  }
+
+  body { font-size: 13px; line-height: 18px; padding: 0 4ch 80px; }
+  .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 3ch; padding: 16px 0; border-bottom: 1px solid var(--fg); }
+  .top nav { display: flex; gap: 0 3ch; flex-wrap: wrap; }
+  .top nav a { text-decoration: none; padding: 0 1px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  h1 { font-weight: 200; font-size: clamp(56px, 13vw, 176px); line-height: .92; letter-spacing: -.04em; margin: 48px 0 0; }
+  .strap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3ch; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 10px 0; margin: 26px 0 0; }
+  .strap div span { display: block; color: var(--mid); }
+  section { display: grid; grid-template-columns: 22ch 1fr; gap: 3ch; padding: 40px 0; border-bottom: 1px solid var(--fg); scroll-margin-top: 10px; }
+  h2 { font-size: 13px; margin: 0; font-weight: 700; }
+  h2 span { display: block; font-weight: 200; font-size: 56px; line-height: 56px; letter-spacing: -.03em; margin-bottom: 8px; }
+  .cols { columns: 2 36ch; column-gap: 4ch; }
+  .cols p { margin: 0 0 14px; break-inside: avoid; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(28ch, 1fr)); gap: 2px; }
+  .card { border: 1px solid var(--fg); padding: 0 0 10px; }
+  .card b { display: block; background: var(--d25); padding: 4px 1ch; margin-bottom: 6px; border-bottom: 1px solid var(--fg); }
+  .card div { padding: 0 1ch; }
+  .tl { display: grid; grid-template-columns: 12ch 1fr; gap: 0 3ch; padding: 0 0 26px; }
+  .tl .yr { font-weight: 200; font-size: 40px; line-height: 40px; letter-spacing: -.03em; }
+  .tl .yr small { display: block; font-size: 12px; line-height: 16px; letter-spacing: 0; color: var(--mid); font-weight: 400; margin-top: 6px; }
+  .tl h3 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 500; }
+  .tl .role { color: var(--mid); margin-bottom: 6px; }
+  .tl ul { margin: 0; padding: 0; list-style: none; max-width: 76ch; }
+  .tl li { padding-left: 2ch; text-indent: -2ch; } .tl li::before { content: "\2192  "; white-space: pre; }
+  .big { font-size: 32px; line-height: 40px; font-weight: 300; letter-spacing: -.02em; }
+  @media (max-width: 760px) { body { padding: 0 2ch 60px; } section, .tl, .strap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="boot" aria-hidden="true"><span>Loading</span></div>
+<div class="wrap">
+<div class="top" data-r style="--i:0"><span>CV / Tom Awdry</span><nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div>
+<h1 data-r style="--i:1">Tom<br>Awdry.</h1>
+<div class="strap" data-r style="--i:2"><div><span>Role</span>2nd Line Helpdesk Engineer</div><div><span>Based</span>Woodingdean, East Sussex</div><div><span>Contact</span><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div></div>
+<section id="about"><h2 data-r style="--i:3"><span>01</span>About</h2><div><p class="big" data-r style="--i:4">Escalation point for a team of ten 2nd line engineers, supporting hundreds of client environments across Microsoft 365, Azure, Windows Server and networking.</p><div class="cols" data-r style="--i:5"><p>I&rsquo;m a growth-driven individual with a vision of being involved in a brighter future, using my IT expertise to make meaningful, positive impacts on the world. I enjoy challenges, performing under pressure and making a difference where I can, with a strong customer-service focus.</p><p>Having spent time in IT at two MSPs supporting hundreds of unique environments for clients of many sizes across different sectors, as well as my own Linux setup at home, I have become an escalation point for my team of ten 2nd line engineers and am looking to continue this growth.</p><p>I&rsquo;m pursuing opportunities to be part of a team that values doing things properly.</p><p><span class="hl">Outside work:</span> Sport, Leading Scouts, The sea, Space and the future.</p></div></div></section>
+<section id="skills"><h2 data-r style="--i:6"><span>02</span>Skills</h2><div class="cards"><div class="card" data-r style="--i:7"><b>Microsoft 365</b><div>Exchange Online, Entra ID, Intune, SharePoint, Teams, Defender</div></div><div class="card" data-r style="--i:8"><b>Windows Desktop</b><div>Software, driver and hardware troubleshooting. Application and device deployment through Autopilot</div></div><div class="card" data-r style="--i:9"><b>Windows Server &amp; AD</b><div>DC, Group Policy, DNS, DHCP, RDS (on-prem &amp; cloud), file services</div></div><div class="card" data-r style="--i:10"><b>Networking</b><div>VPNs, routing/switching, firewalls (incl. Cisco, UniFi, SonicWall, Aruba, DrayTek and MikroTik), VLANs</div></div><div class="card" data-r style="--i:11"><b>Domains</b><div>Email records (MX, SPF, DMARC, DKIM), A and CNAME management</div></div><div class="card" data-r style="--i:12"><b>Azure</b><div>VMs, AVD golden images, storage, identity, networking, app services</div></div><div class="card" data-r style="--i:13"><b>Scripting</b><div>PowerShell, Batch and shell scripting</div></div><div class="card" data-r style="--i:14"><b>Frameworks</b><div>Zero Trust, least privilege, RBAC and how they are implemented in a 365 environment</div></div><div class="card" data-r style="--i:15"><b>Documentation</b><div>In-house knowledge base articles for engineers, and client-facing documentation for projects to relieve pressure on the desk</div></div><div class="card" data-r style="--i:16"><b>Other</b><div>Escalation management, root cause analysis, incident prioritisation, managing client expectations, and technical communication with non-technical stakeholders</div></div></div></section>
+<section id="experience"><h2 data-r style="--i:17"><span>03</span>Experience</h2><div>
+<div class="tl" data-r style="--i:18"><div class="yr">2025<small>Sep 2025 &ndash; Present</small></div><div><h3>Focus Group</h3><div class="role">2nd Line Helpdesk Engineer</div><ul><li>Apply deep technical expertise across all IT areas to resolve complex major incidents and tickets escalated by 2nd line colleagues.</li><li>Mentor and train new and existing 2nd line engineers.</li><li>Support larger enterprise clients with more complex environments, adapting technical and communication approaches to different business needs and stakeholders.</li></ul></div></div>
+<div class="tl" data-r style="--i:19"><div class="yr">2024<small>Oct 2024 &ndash; Aug 2025</small></div><div><h3>Trident</h3><div class="role">1st Line Helpdesk Consultant</div><ul><li>Completed multiple Microsoft (MS-900, AZ-900, AI-900, SC-200, AZ-104) and CompTIA (Network+, Security+) certifications alongside full-time work.</li><li>Attended client sites, gaining hands-on support experience and strengthening face-to-face client relationships.</li></ul></div></div>
+<div class="tl" data-r style="--i:20"><div class="yr">2023<small>Oct 2023 &ndash; Oct 2024</small></div><div><h3>Trident</h3><div class="role">Apprentice Support Consultant</div><ul><li>Developed core ticket management and prioritisation skills within ITIL-aligned processes, triaging and managing workload in SLA-driven environments.</li><li>Built professional client communication skills, translating technical issues into clear, non-technical explanations.</li></ul></div></div>
+<div class="tl" data-r style="--i:21"><div class="yr">2022<small>Jun 2022 &ndash; Sep 2023</small></div><div><h3>Montefiore Hospital</h3><div class="role">Theatre Healthcare Assistant</div><ul><li>Performed reliably under pressure in a fast-paced clinical environment where outcomes directly affected patients.</li><li>Worked as part of a multidisciplinary theatre team, contributing to smooth and safe patient operations.</li></ul></div></div>
+</div></section>
+<section id="education"><h2 data-r style="--i:22"><span>04</span>Education</h2><div><p data-r style="--i:23"><span class="key">MS-900</span><span class="key">AZ-900</span><span class="key">AI-900</span><span class="key">SC-200</span><span class="key">AZ-104</span><span class="key">Network+</span><span class="key">Security+</span></p><div class="cards"><div class="card" data-r style="--i:24"><b>Apprenticeship</b><div>Level 3 IT Support Technician. Distinction.</div></div><div class="card" data-r style="--i:25"><b>A-Levels</b><div>Computer Science, Physics, AS Psychology</div></div><div class="card" data-r style="--i:26"><b>GCSE</b><div>English 8, 8. Maths 7.</div></div></div></div></section>
+<section id="contact"><h2 data-r style="--i:27"><span>05</span>Contact</h2><div><p class="big" data-r style="--i:28"><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></p><p data-r style="--i:29">Woodingdean, East Sussex, UK. Open to new opportunities.</p></div></section></div>
+<div class="tag">Variant 05 / 06 &middot; Broadsheet &middot; <a href="./">all variants</a> &middot; <a href="../">live CV</a></div>
+</body>
+</html>

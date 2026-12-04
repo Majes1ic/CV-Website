@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Awdry. Shell.</title>
+<meta name="description" content="Tom Awdry: 2nd Line Helpdesk Engineer. Microsoft 365, Azure, Windows Server, networking.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/CommitMono-VF.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Commit Mono"; src: url("../fonts/CommitMono-VF.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+  :root {
+    --bg: #111111; --fg: #b9b9b9; --mid: #6c6c6c;
+    /* dithered fills, after commitmono.com: 25 / 50 / 75 % of the text colour */
+    --d25: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d50: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%, var(--fg) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d75: repeating-conic-gradient(transparent 0% 25%, var(--fg) 0% 100%) 1px .5px / 2px 2px;
+    --step: 38ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Commit Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-feature-settings: "ss01", "ss03", "ss04", "ss05";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--mid); color: var(--fg); }
+
+  /* links and highlights: dithered, then denser on hover, solid when pressed */
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { background: var(--d25); text-decoration: none; }
+  a:active, a:focus-visible { background: var(--fg); color: var(--bg); text-decoration: none; outline: none; }
+  .hl { background: var(--d25); padding: 0 1px; }
+  .inv { background: var(--fg); color: var(--bg); padding: 0 2px; }
+  .key { display: inline-block; border: 1px solid currentColor; padding: 0 .4ch; line-height: 1.2; margin: 0 .6ch .3em 0; white-space: nowrap; }
+
+  /* terminal-style load: a short "Loading..." then lines print top to bottom */
+  .boot { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; background: var(--bg); color: var(--fg);
+          font-size: 13px; animation: hide 0s 420ms forwards; pointer-events: none; }
+  .boot span::after { content: "..."; animation: dots 400ms steps(1) infinite; }
+  [data-r] { visibility: hidden; animation: show 0s calc(420ms + var(--i) * var(--step)) forwards; }
+  @keyframes show { to { visibility: visible; } }
+  @keyframes hide { to { visibility: hidden; } }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .boot { display: none; } [data-r] { visibility: visible; animation: none; } html { scroll-behavior: auto; }
+  }
+  .tag { position: fixed; right: 12px; bottom: 10px; z-index: 40; font-size: 11px; line-height: 15px; padding: 2px 6px;
+         background: var(--bg); color: var(--fg); border: 1px solid var(--fg); }
+  @media print {
+    .boot, .tag { display: none; } [data-r] { visibility: visible; animation: none; }
+    html, body { background: #fff; }
+  }
+
+  :root { --step: 30ms; }
+  body { font-size: 13px; line-height: 19px; padding: 28px 4ch 80px; }
+  main { max-width: 92ch; }
+  .cmd { margin-top: 26px; color: #e4e4e4; }
+  .cmd:first-child { margin-top: 0; }
+  .ps { color: var(--mid); }
+  .out { color: var(--fg); }
+  .c { color: var(--mid); }
+  h1 { font-size: inherit; font-weight: 700; margin: 0; color: #fff; display: inline; }
+  .kv { display: grid; grid-template-columns: 22ch 1fr; gap: 0 2ch; }
+  .kv span:nth-child(odd) { color: var(--mid); }
+  .commit { margin-top: 12px; }
+  .commit .h { color: #e4e4e4; } .commit .h b { background: var(--d25); padding: 0 1px; }
+  .commit .msg { padding-left: 4ch; }
+  .ls { display: flex; flex-wrap: wrap; gap: 0 4ch; }
+  .cur { display: inline-block; width: 1ch; height: 1.15em; vertical-align: -3px; background: var(--fg); animation: blink 1s steps(1) infinite; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 3ch; margin-bottom: 26px; color: var(--mid); }
+  @media (max-width: 640px) { body { padding: 18px 2ch 60px; } .kv { grid-template-columns: 1fr; } .kv span:nth-child(even) { margin-bottom: 6px; } }
+</style>
+</head>
+<body>
+<div class="boot" aria-hidden="true"><span>Loading</span></div>
+<main><nav data-r style="--i:0"><a href="#about">./about</a><a href="#skills">./skills</a><a href="#experience">./experience</a><a href="#education">./education</a><a href="#contact">./contact</a></nav>
+<div class="cmd" data-r style="--i:1"><span class="ps">tom@awdry:~$</span> whoami</div>
+<div class="out" data-r style="--i:2"><h1>Tom Awdry</h1> &mdash; 2nd Line Helpdesk Engineer</div>
+<div class="out c" data-r style="--i:3"># Woodingdean, East Sussex &middot; <a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div>
+<div class="cmd" id="about" data-r style="--i:4"><span class="ps">tom@awdry:~$</span> cat about.txt</div>
+<div class="out" data-r style="--i:5">I&rsquo;m a growth-driven individual with a vision of being involved in a brighter future, using my IT expertise to make meaningful, positive impacts on the world. I enjoy challenges, performing under pressure and making a difference where I can, with a strong customer-service focus.</div><br>
+<div class="out" data-r style="--i:6">Having spent time in IT at two MSPs supporting hundreds of unique environments for clients of many sizes across different sectors, as well as my own Linux setup at home, I have become an escalation point for my team of ten 2nd line engineers and am looking to continue this growth.</div><br>
+<div class="out" data-r style="--i:7">I&rsquo;m pursuing opportunities to be part of a team that values doing things properly.</div><br>
+<div class="out c" data-r style="--i:8"># off duty: sport, leading scouts, the sea, space and the future</div>
+<div class="cmd" id="skills" data-r style="--i:9"><span class="ps">tom@awdry:~$</span> cat skills.conf</div><div class="kv">
+<span data-r style="--i:10">microsoft_365</span><span data-r style="--i:11">= Exchange Online, Entra ID, Intune, SharePoint, Teams, Defender</span>
+<span data-r style="--i:12">windows_desktop</span><span data-r style="--i:13">= Software, driver and hardware troubleshooting. Application and device deployment through Autopilot</span>
+<span data-r style="--i:14">windows_server_and_ad</span><span data-r style="--i:15">= DC, Group Policy, DNS, DHCP, RDS (on-prem &amp; cloud), file services</span>
+<span data-r style="--i:16">networking</span><span data-r style="--i:17">= VPNs, routing/switching, firewalls (incl. Cisco, UniFi, SonicWall, Aruba, DrayTek and MikroTik), VLANs</span>
+<span data-r style="--i:18">domains</span><span data-r style="--i:19">= Email records (MX, SPF, DMARC, DKIM), A and CNAME management</span>
+<span data-r style="--i:20">azure</span><span data-r style="--i:21">= VMs, AVD golden images, storage, identity, networking, app services</span>
+<span data-r style="--i:22">scripting</span><span data-r style="--i:23">= PowerShell, Batch and shell scripting</span>
+<span data-r style="--i:24">frameworks</span><span data-r style="--i:25">= Zero Trust, least privilege, RBAC and how they are implemented in a 365 environment</span>
+<span data-r style="--i:26">documentation</span><span data-r style="--i:27">= In-house knowledge base articles for engineers, and client-facing documentation for projects to relieve pressure on the desk</span>
+<span data-r style="--i:28">other</span><span data-r style="--i:29">= Escalation management, root cause analysis, incident prioritisation, managing client expectations, and technical communication with non-technical stakeholders</span>
+</div>
+<div class="cmd" id="experience" data-r style="--i:30"><span class="ps">tom@awdry:~$</span> git log --career</div>
+<div class="commit"><div class="h" data-r style="--i:31">commit <b>Focus Group</b> (Sep 2025 &ndash; Present)</div><div class="msg" data-r style="--i:32">2nd Line Helpdesk Engineer</div><div class="msg c" data-r style="--i:33">- Apply deep technical expertise across all IT areas to resolve complex major incidents and tickets escalated by 2nd line colleagues.</div><div class="msg c" data-r style="--i:34">- Mentor and train new and existing 2nd line engineers.</div><div class="msg c" data-r style="--i:35">- Support larger enterprise clients with more complex environments, adapting technical and communication approaches to different business needs and stakeholders.</div></div>
+<div class="commit"><div class="h" data-r style="--i:36">commit <b>Trident</b> (Oct 2024 &ndash; Aug 2025)</div><div class="msg" data-r style="--i:37">1st Line Helpdesk Consultant</div><div class="msg c" data-r style="--i:38">- Completed multiple Microsoft (MS-900, AZ-900, AI-900, SC-200, AZ-104) and CompTIA (Network+, Security+) certifications alongside full-time work.</div><div class="msg c" data-r style="--i:39">- Attended client sites, gaining hands-on support experience and strengthening face-to-face client relationships.</div></div>
+<div class="commit"><div class="h" data-r style="--i:40">commit <b>Trident</b> (Oct 2023 &ndash; Oct 2024)</div><div class="msg" data-r style="--i:40">Apprentice Support Consultant</div><div class="msg c" data-r style="--i:40">- Developed core ticket management and prioritisation skills within ITIL-aligned processes, triaging and managing workload in SLA-driven environments.</div><div class="msg c" data-r style="--i:40">- Built professional client communication skills, translating technical issues into clear, non-technical explanations.</div></div>
+<div class="commit"><div class="h" data-r style="--i:40">commit <b>Montefiore Hospital</b> (Jun 2022 &ndash; Sep 2023)</div><div class="msg" data-r style="--i:40">Theatre Healthcare Assistant</div><div class="msg c" data-r style="--i:40">- Performed reliably under pressure in a fast-paced clinical environment where outcomes directly affected patients.</div><div class="msg c" data-r style="--i:40">- Worked as part of a multidisciplinary theatre team, contributing to smooth and safe patient operations.</div></div>
+<div class="cmd" id="education" data-r style="--i:40"><span class="ps">tom@awdry:~$</span> ls certifications/</div>
+<div class="out ls" data-r style="--i:40"><span>ms-900.cert</span><span>az-900.cert</span><span>ai-900.cert</span><span>sc-200.cert</span><span>az-104.cert</span><span>network+.cert</span><span>security+.cert</span></div>
+<div class="cmd" data-r style="--i:40"><span class="ps">tom@awdry:~$</span> cat education.txt</div><div class="kv"><span data-r style="--i:40">Apprenticeship</span><span data-r style="--i:40">Level 3 IT Support Technician. Distinction.</span><span data-r style="--i:40">A-Levels</span><span data-r style="--i:40">Computer Science, Physics, AS Psychology</span><span data-r style="--i:40">GCSE</span><span data-r style="--i:40">English 8, 8. Maths 7.</span></div>
+<div class="cmd" id="contact" data-r style="--i:40"><span class="ps">tom@awdry:~$</span> mail tom@awdry.uk</div>
+<div class="out" data-r style="--i:40">Open to new opportunities. <a href="mailto:tom@awdry.uk">Send a message</a></div>
+<div class="cmd" data-r style="--i:40"><span class="ps">tom@awdry:~$</span> <span class="cur" aria-hidden="true"></span></div></main>
+<div class="tag">Variant 04 / 06 &middot; Shell &middot; <a href="./">all variants</a> &middot; <a href="../">live CV</a></div>
+</body>
+</html>

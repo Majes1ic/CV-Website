@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Awdry. Design variants.</title>
+<meta name="description" content="Tom Awdry: 2nd Line Helpdesk Engineer. Microsoft 365, Azure, Windows Server, networking.">
+
+<link rel="preload" href="../fonts/CommitMono-VF.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Commit Mono"; src: url("../fonts/CommitMono-VF.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+  :root {
+    --bg: #aaaaaa; --fg: #111111; --mid: #3a3a3a;
+    /* dithered fills, after commitmono.com: 25 / 50 / 75 % of the text colour */
+    --d25: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d50: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%, var(--fg) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d75: repeating-conic-gradient(transparent 0% 25%, var(--fg) 0% 100%) 1px .5px / 2px 2px;
+    --step: 38ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Commit Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-feature-settings: "ss01", "ss03", "ss04", "ss05";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--mid); color: var(--fg); }
+
+  /* links and highlights: dithered, then denser on hover, solid when pressed */
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { background: var(--d25); text-decoration: none; }
+  a:active, a:focus-visible { background: var(--fg); color: var(--bg); text-decoration: none; outline: none; }
+  .hl { background: var(--d25); padding: 0 1px; }
+  .inv { background: var(--fg); color: var(--bg); padding: 0 2px; }
+  .key { display: inline-block; border: 1px solid currentColor; padding: 0 .4ch; line-height: 1.2; margin: 0 .6ch .3em 0; white-space: nowrap; }
+
+  /* terminal-style load: a short "Loading..." then lines print top to bottom */
+  .boot { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; background: var(--bg); color: var(--fg);
+          font-size: 13px; animation: hide 0s 420ms forwards; pointer-events: none; }
+  .boot span::after { content: "..."; animation: dots 400ms steps(1) infinite; }
+  [data-r] { visibility: hidden; animation: show 0s calc(420ms + var(--i) * var(--step)) forwards; }
+  @keyframes show { to { visibility: visible; } }
+  @keyframes hide { to { visibility: hidden; } }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .boot { display: none; } [data-r] { visibility: visible; animation: none; } html { scroll-behavior: auto; }
+  }
+  .tag { position: fixed; right: 12px; bottom: 10px; z-index: 40; font-size: 11px; line-height: 15px; padding: 2px 6px;
+         background: var(--bg); color: var(--fg); border: 1px solid var(--fg); }
+  @media print {
+    .boot, .tag { display: none; } [data-r] { visibility: visible; animation: none; }
+    html, body { background: #fff; }
+  }
+
+  body { font-size: 13px; line-height: 18px; padding: 32px 4ch 80px; }
+  h1 { font-weight: 400; font-size: 26px; line-height: 34px; margin: 0 0 14px; }
+  p { max-width: 70ch; margin: 0 0 18px; }
+  ol { list-style: none; padding: 0; margin: 30px 0 0; max-width: 92ch; }
+  li { display: grid; grid-template-columns: 5ch 16ch 22ch 1fr; gap: 0 2ch; padding: 10px 0; border-top: 1px solid var(--fg); }
+  li:last-child { border-bottom: 1px solid var(--fg); }
+  li .m { color: var(--mid); }
+  li a { font-weight: 700; }
+  @media (max-width: 700px) { li { grid-template-columns: 4ch 1fr; } li .c, li .d { grid-column: 2; } }
+</style>
+</head>
+<body>
+<div class="boot" aria-hidden="true"><span>Loading</span></div>
+<h1 data-r style="--i:6">Design variants</h1><p data-r style="--i:7">Six complete redesigns of the CV. All use Commit Mono, the dithered highlight (hover any link) and a short, terminal-style load that prints the page top to bottom.</p><p data-r style="--i:8">Open each one, then pick a number. Parts can be mixed, e.g. &ldquo;02 layout with 04 colours&rdquo;. <a href="../">Back to the live CV</a></p><ol><li data-r style="--i:0"><span class="m">01</span><a href="index.html">Index</a><span class="m c">#aaa / #111</span><span class="d">The current look, now one scrolling page. Numbered sticky menu, narrow column, skills as two columns.</span></li><li data-r style="--i:1"><span class="m">02</span><a href="manual.html">Manual</a><span class="m c">#e9e7e1 / #1a1a1a</span><span class="d">Technical-manual layout. Fixed sidebar with name, contents and contact; numbered clauses (2.1, 2.2...) on the right; dithered rules between sections.</span></li><li data-r style="--i:2"><span class="m">03</span><a href="datasheet.html">Datasheet</a><span class="m c">#fff / #000</span><span class="d">Product spec sheet. Everything in a ruled grid with tiny uppercase labels, dithered section bars and a certification strip.</span></li><li data-r style="--i:3"><span class="m">04</span><a href="shell.html">Shell</a><span class="m c">#b9b9b9 / #111</span><span class="d">Dark terminal session. Each section is a command and its output: whoami, cat about.txt, git log --career, ls certifications/.</span></li><li data-r style="--i:4"><span class="m">05</span><a href="broadsheet.html">Broadsheet</a><span class="m c">#c4c4c4 / #111</span><span class="d">Editorial and large. Huge light-weight name, info strap, big section numbers, skill cards with dithered headers, timeline with years.</span></li><li data-r style="--i:5"><span class="m">06</span><a href="readme.html">README</a><span class="m c">#f4f3ef / #202020</span><span class="d">The CV as a raw Markdown file. Syntax marks (#, -, |) shown in grey, skills as an aligned pipe table.</span></li></ol>
+
+</body>
+</html>
