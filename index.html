@@ -3,158 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tom Awdry | 2nd Line Helpdesk Engineer</title>
+<title>Tom Awdry. 2nd Line Helpdesk Engineer.</title>
 <meta name="description" content="Tom Awdry: 2nd Line Helpdesk Engineer. Microsoft 365, Azure, Windows Server, networking.">
+<meta name="color-scheme" content="light dark">
 <style>
   :root {
-    --bg: #101311;
-    --surface: #151917;
-    --line: #262c28;
-    --text: #d9ddd9;
-    --muted: #8b948d;
-    --accent: #6fcf8a;
-    --mono: "JetBrains Mono", "IBM Plex Mono", "Fira Mono", "DejaVu Sans Mono", Consolas, monospace;
-    --sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bg: #aaaaaa;
+    --fg: #111111;
+    --mid: #333333;
+    --mono: "Commit Mono", "SF Mono", ui-monospace, Menlo, "JetBrains Mono", "IBM Plex Mono", Consolas, "DejaVu Sans Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111111; --fg: #aaaaaa; --mid: #8a8a8a; }
   }
   * { box-sizing: border-box; }
+  html { background: var(--bg); }
   body {
     margin: 0;
+    padding: 0 28px 96px;
     background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 18px;
+    font-variant-ligatures: none;
   }
-  ::selection { background: var(--accent); color: var(--bg); }
-  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-  a:hover, a:focus-visible { border-bottom-color: var(--accent); outline: none; }
+  ::selection { background: var(--fg); color: var(--bg); }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover, a:focus-visible { background: var(--fg); color: var(--bg); text-decoration: none; outline: none; }
 
-  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
-
-  /* Top bar */
-  .top {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px;
-    font-family: var(--mono); font-size: 13px; color: var(--muted);
-    padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  /* Top navigation */
+  nav.top {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; flex-wrap: wrap; gap: 4px 28px;
+    padding: 16px 0 12px; background: var(--bg);
   }
-  .top nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-  .top nav a { color: var(--muted); }
-  .top nav a:hover { color: var(--accent); }
+  nav.top a { text-decoration: none; padding: 0 1px; }
 
-  /* Hero */
-  .hero { padding: 64px 0 40px; }
-  .prompt { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0 0 10px; }
-  .prompt span { color: var(--accent); }
-  h1 {
-    margin: 0; font-family: var(--mono); font-weight: 600;
-    font-size: clamp(36px, 6vw, 54px); line-height: 1.1; letter-spacing: -.01em; color: #f1f4f1;
-  }
-  h1 .cur {
-    display: inline-block; width: .5em; height: .82em; margin-left: .15em; vertical-align: -.04em;
-    background: var(--accent); opacity: .85; animation: blink 1.2s steps(1) infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-  .role { margin: 14px 0 0; font-size: 18px; color: var(--text); }
-  .role small { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
-  .links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--mono); font-size: 13px; }
-  .links a {
-    border: 1px solid var(--line); padding: 6px 12px; border-radius: 4px; color: var(--text);
-  }
-  .links a:hover { border-color: var(--accent); color: var(--accent); }
-  .links a.primary { border-color: var(--accent); color: var(--accent); }
+  /* Active nav item, driven by the URL fragment (no JavaScript) */
+  body:not(:has(section:target)) nav.top a[href="#home"],
+  body:has(#about:target)      nav.top a[href="#about"],
+  body:has(#skills:target)     nav.top a[href="#skills"],
+  body:has(#experience:target) nav.top a[href="#experience"],
+  body:has(#education:target)  nav.top a[href="#education"],
+  body:has(#contact:target)    nav.top a[href="#contact"] { background: var(--fg); color: var(--bg); }
 
-  /* Sections */
-  section { padding: 36px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
-  h2 {
-    margin: 0 0 22px; font-family: var(--mono); font-size: 13px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: .14em; color: var(--accent);
-  }
-  h2 span { color: var(--muted); font-weight: 400; margin-right: 8px; }
-  p { margin: 0 0 14px; max-width: 70ch; }
-  p:last-child { margin-bottom: 0; }
+  /* One section on screen at a time */
+  section { display: none; max-width: 640px; padding-top: 40px; }
+  section:target { display: block; }
+  body:not(:has(section:target)) #home { display: block; padding-top: 72px; }
+  /* Fallback for browsers without :has(): show everything as one page */
+  @supports not selector(:has(a)) { section { display: block; } }
 
-  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 12px 28px; margin: 0; }
-  .skills dt { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 2px; }
-  .skills dd { margin: 0; }
+  h1, h2 { font-weight: 400; margin: 0; letter-spacing: -.01em; }
+  h1 { font-size: 26px; line-height: 34px; }
+  h2 { font-size: 26px; line-height: 34px; margin-bottom: 22px; }
+  h3 { font-size: 13px; line-height: 18px; font-weight: 700; margin: 0; }
+  p { margin: 0 0 18px; max-width: 58ch; }
 
-  .job { display: grid; grid-template-columns: 200px 1fr; gap: 4px 28px; margin-bottom: 30px; }
-  .job:last-child { margin-bottom: 0; }
-  .job .date { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
-  .job h3 { margin: 0; font-size: 17px; font-weight: 600; color: #f1f4f1; }
-  .job .org { color: var(--accent); font-weight: 500; }
-  .job ul { margin: 8px 0 0; padding: 0; list-style: none; }
-  .job li { position: relative; padding-left: 18px; margin-bottom: 6px; color: var(--text); }
-  .job li::before { content: "›"; position: absolute; left: 2px; color: var(--muted); font-family: var(--mono); }
+  .lede { margin-top: 18px; max-width: 52ch; }
+  .label { display: inline-block; background: var(--fg); color: var(--bg); font-weight: 700; padding: 0 2px; margin-bottom: 4px; }
 
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
-  .tags li {
-    font-family: var(--mono); font-size: 13px; padding: 3px 10px;
-    border: 1px solid var(--line); border-radius: 4px; background: var(--surface);
+  ul { list-style: none; margin: 0 0 18px; padding: 0; max-width: 62ch; }
+  li { position: relative; padding-left: 14px; }
+  li::before { content: "\2022"; position: absolute; left: 0; }
+
+  .key {
+    display: inline-block; border: 1px solid var(--fg); padding: 0 4px;
+    line-height: 15px; margin: 1px 4px 1px 0; white-space: nowrap;
   }
 
-  .interests { font-family: var(--mono); font-size: 14px; color: var(--text); }
-  .interests span { color: var(--muted); margin: 0 8px; }
+  .rows { display: grid; grid-template-columns: 22ch 1fr; gap: 0 2ch; margin: 0 0 18px; }
+  .rows dt { color: var(--mid); }
+  .rows dd { margin: 0 0 8px; }
+
+  .job { margin-bottom: 26px; }
+  .job .meta { color: var(--mid); }
+  .job ul { margin: 6px 0 0; }
+
+  .next { display: inline-block; margin-top: 14px; }
 
   footer {
-    margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--line);
-    font-family: var(--mono); font-size: 12px; color: var(--muted);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0;
+    display: flex; flex-wrap: wrap; gap: 4px 30px;
+    padding: 12px 28px 14px; background: var(--bg);
   }
+  footer div span { display: block; }
+  footer .mid { color: var(--mid); }
 
   @media (max-width: 640px) {
-    .wrap { padding-top: 32px; }
-    .hero { padding: 44px 0 32px; }
-    .skills, .job { grid-template-columns: 1fr; gap: 2px; }
-    .skills dd { margin-bottom: 12px; }
+    body { padding: 0 18px 120px; }
+    footer { padding: 10px 18px 12px; gap: 4px 22px; }
+    .rows { grid-template-columns: 1fr; }
+    .rows dd { margin-bottom: 10px; }
+    footer .print { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { h1 .cur { animation: none; } }
   @media print {
-    body { background: #fff; color: #111; font-size: 12pt; }
-    .top nav, .links, h1 .cur, .prompt { display: none; }
-    h1, .job h3 { color: #000; }
-    h2, .job .org, a { color: #000; }
-    .skills dt, .job .date, .role small { color: #444; }
-    section { border-color: #ccc; break-inside: avoid; }
-    .tags li { background: none; border-color: #999; }
+    :root { --bg: #fff; --fg: #000; --mid: #444; }
+    body { padding: 0; }
+    nav.top, footer, .next { display: none; }
+    section, #home { display: block !important; padding-top: 18px; max-width: none; break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="top">
-    <span>~/tom-awdry</span>
-    <nav aria-label="Sections">
-      <a href="#about">about</a>
-      <a href="#skills">skills</a>
-      <a href="#experience">experience</a>
-      <a href="#education">education</a>
-      <a href="#contact">contact</a>
-    </nav>
-  </header>
+<nav class="top" aria-label="Sections">
+  <a href="#home">01 Home</a>
+  <a href="#about">02 About</a>
+  <a href="#skills">03 Skills</a>
+  <a href="#experience">04 Experience</a>
+  <a href="#education">05 Education</a>
+  <a href="#contact">06 Contact</a>
+</nav>
 
-  <div class="hero">
-    <p class="prompt"><span>$</span> whoami</p>
-    <h1>Tom Awdry<span class="cur" aria-hidden="true"></span></h1>
-    <p class="role">2nd Line Helpdesk Engineer
-      <small>Microsoft 365 &middot; Azure &middot; Windows Server &middot; Networking &middot; Woodingdean, East Sussex</small>
+<main>
+
+  <section id="home">
+    <h1>Tom Awdry.<br>2nd Line Helpdesk Engineer.</h1>
+    <p class="lede">Escalation point for a team of ten 2nd line engineers, supporting hundreds of client environments across Microsoft 365, Azure, Windows Server and networking.</p>
+    <br>
+    <span class="label">Currently</span>
+    <ul>
+      <li>2nd Line Helpdesk Engineer at Focus Group</li>
+      <li>Based in Woodingdean, East Sussex</li>
+      <li>Open to new opportunities</li>
+    </ul>
+    <span class="label">Certified</span>
+    <p>
+      <span class="key">MS-900</span><span class="key">AZ-900</span><span class="key">AI-900</span><span class="key">SC-200</span><span class="key">AZ-104</span><span class="key">Network+</span><span class="key">Security+</span>
     </p>
-    <div class="links">
-      <a class="primary" href="mailto:tom@awdry.uk">tom@awdry.uk</a>
-      <a href="#experience">View experience</a>
-    </div>
-  </div>
+    <p><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></p>
+    <a class="next" href="#about">Next section &rarr;</a>
+  </section>
 
   <section id="about">
-    <h2><span>01</span>About</h2>
+    <h2>02 About</h2>
     <p>I&rsquo;m a growth-driven individual with a vision of being involved in a brighter future, using my IT expertise to make meaningful, positive impacts on the world. I enjoy challenges, performing under pressure and making a difference where I can, with a strong customer-service focus.</p>
-    <p>Having spent time in IT at two MSPs supporting hundreds of unique environments for clients of many sizes across different sectors, as well as my own Linux setup at home, I have become an escalation point for my team of ten 2nd line engineers and am looking to continue this growth. I&rsquo;m pursuing opportunities to be part of a team that values doing things properly.</p>
+    <p>Having spent time in IT at two MSPs supporting hundreds of unique environments for clients of many sizes across different sectors, as well as my own Linux setup at home, I have become an escalation point for my team of ten 2nd line engineers and am looking to continue this growth.</p>
+    <p>I&rsquo;m pursuing opportunities to be part of a team that values doing things properly.</p>
+    <h3>Outside work</h3>
+    <ul>
+      <li>Sport</li>
+      <li>Leading Scouts</li>
+      <li>The sea</li>
+      <li>Space and the future</li>
+    </ul>
+    <a class="next" href="#skills">Next section &rarr;</a>
   </section>
 
   <section id="skills">
-    <h2><span>02</span>Technical expertise</h2>
-    <dl class="skills">
+    <h2>03 Skills</h2>
+    <dl class="rows">
       <dt>Microsoft 365</dt><dd>Exchange Online, Entra ID, Intune, SharePoint, Teams, Defender</dd>
       <dt>Windows Desktop</dt><dd>Software, driver and hardware troubleshooting. Application and device deployment through Autopilot</dd>
       <dt>Windows Server &amp; AD</dt><dd>DC, Group Policy, DNS, DHCP, RDS (on-prem &amp; cloud), file services</dd>
@@ -166,88 +166,85 @@
       <dt>Documentation</dt><dd>In-house knowledge base articles for engineers, and client-facing documentation for projects to relieve pressure on the desk</dd>
       <dt>Other</dt><dd>Escalation management, root cause analysis, incident prioritisation, managing client expectations, and technical communication with non-technical stakeholders</dd>
     </dl>
+    <a class="next" href="#experience">Next section &rarr;</a>
   </section>
 
   <section id="experience">
-    <h2><span>03</span>Experience</h2>
+    <h2>04 Experience</h2>
 
     <div class="job">
-      <div class="date">Sep 2025 &ndash; Present</div>
-      <div>
-        <h3>2nd Line Helpdesk Engineer &middot; <span class="org">Focus Group</span></h3>
-        <ul>
-          <li>Apply deep technical expertise across all IT areas to resolve complex major incidents and tickets escalated by 2nd line colleagues.</li>
-          <li>Mentor and train new and existing 2nd line engineers.</li>
-          <li>Support larger enterprise clients with more complex environments, adapting technical and communication approaches to different business needs and stakeholders.</li>
-        </ul>
-      </div>
+      <h3>Focus Group</h3>
+      <div class="meta">2nd Line Helpdesk Engineer. Sep 2025 &ndash; Present.</div>
+      <ul>
+        <li>Apply deep technical expertise across all IT areas to resolve complex major incidents and tickets escalated by 2nd line colleagues.</li>
+        <li>Mentor and train new and existing 2nd line engineers.</li>
+        <li>Support larger enterprise clients with more complex environments, adapting technical and communication approaches to different business needs and stakeholders.</li>
+      </ul>
     </div>
 
     <div class="job">
-      <div class="date">Oct 2024 &ndash; Aug 2025</div>
-      <div>
-        <h3>1st Line Helpdesk Consultant &middot; <span class="org">Trident</span></h3>
-        <ul>
-          <li>Completed multiple Microsoft (MS-900, AZ-900, AI-900, SC-200, AZ-104) and CompTIA (Network+, Security+) certifications alongside full-time work.</li>
-          <li>Attended client sites, gaining hands-on support experience and strengthening face-to-face client relationships.</li>
-        </ul>
-      </div>
+      <h3>Trident</h3>
+      <div class="meta">1st Line Helpdesk Consultant. Oct 2024 &ndash; Aug 2025.</div>
+      <ul>
+        <li>Completed multiple Microsoft (MS-900, AZ-900, AI-900, SC-200, AZ-104) and CompTIA (Network+, Security+) certifications alongside full-time work.</li>
+        <li>Attended client sites, gaining hands-on support experience and strengthening face-to-face client relationships.</li>
+      </ul>
     </div>
 
     <div class="job">
-      <div class="date">Oct 2023 &ndash; Oct 2024</div>
-      <div>
-        <h3>Apprentice Support Consultant &middot; <span class="org">Trident</span></h3>
-        <ul>
-          <li>Developed core ticket management and prioritisation skills within ITIL-aligned processes, triaging and managing workload in SLA-driven environments.</li>
-          <li>Built professional client communication skills, translating technical issues into clear, non-technical explanations.</li>
-        </ul>
-      </div>
+      <h3>Trident</h3>
+      <div class="meta">Apprentice Support Consultant. Oct 2023 &ndash; Oct 2024.</div>
+      <ul>
+        <li>Developed core ticket management and prioritisation skills within ITIL-aligned processes, triaging and managing workload in SLA-driven environments.</li>
+        <li>Built professional client communication skills, translating technical issues into clear, non-technical explanations.</li>
+      </ul>
     </div>
 
     <div class="job">
-      <div class="date">Jun 2022 &ndash; Sep 2023</div>
-      <div>
-        <h3>Theatre Healthcare Assistant &middot; <span class="org">Montefiore Hospital</span></h3>
-        <ul>
-          <li>Performed reliably under pressure in a fast-paced clinical environment where outcomes directly affected patients.</li>
-          <li>Worked as part of a multidisciplinary theatre team, contributing to smooth and safe patient operations.</li>
-        </ul>
-      </div>
+      <h3>Montefiore Hospital</h3>
+      <div class="meta">Theatre Healthcare Assistant. Jun 2022 &ndash; Sep 2023.</div>
+      <ul>
+        <li>Performed reliably under pressure in a fast-paced clinical environment where outcomes directly affected patients.</li>
+        <li>Worked as part of a multidisciplinary theatre team, contributing to smooth and safe patient operations.</li>
+      </ul>
     </div>
+
+    <a class="next" href="#education">Next section &rarr;</a>
   </section>
 
   <section id="education">
-    <h2><span>04</span>Education &amp; certifications</h2>
-    <ul class="tags" aria-label="Certifications">
-      <li>MS-900</li><li>AZ-900</li><li>AI-900</li><li>SC-200</li><li>AZ-104</li>
-      <li>CompTIA Network+</li><li>CompTIA Security+</li>
+    <h2>05 Education</h2>
+    <span class="label">Certifications</span>
+    <ul>
+      <li>Microsoft: <span class="key">MS-900</span><span class="key">AZ-900</span><span class="key">AI-900</span><span class="key">SC-200</span><span class="key">AZ-104</span></li>
+      <li>CompTIA: <span class="key">Network+</span><span class="key">Security+</span></li>
     </ul>
-    <dl class="skills">
-      <dt>Apprenticeship</dt><dd>Level 3 IT Support Technician (Distinction)</dd>
+    <span class="label">Qualifications</span>
+    <dl class="rows">
+      <dt>Apprenticeship</dt><dd>Level 3 IT Support Technician. Distinction.</dd>
       <dt>A-Levels</dt><dd>Computer Science, Physics, AS Psychology</dd>
-      <dt>GCSE</dt><dd>English 8, 8 &middot; Maths 7</dd>
+      <dt>GCSE</dt><dd>English 8, 8. Maths 7.</dd>
     </dl>
-  </section>
-
-  <section id="interests">
-    <h2><span>05</span>Interests</h2>
-    <p class="interests">Sport<span>/</span>Leading Scouts<span>/</span>The sea<span>/</span>Space and the future</p>
+    <a class="next" href="#contact">Next section &rarr;</a>
   </section>
 
   <section id="contact">
-    <h2><span>06</span>Contact</h2>
-    <dl class="skills">
+    <h2>06 Contact</h2>
+    <p>Open to new opportunities. The quickest way to reach me is by email.</p>
+    <dl class="rows">
       <dt>Email</dt><dd><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></dd>
       <dt>Location</dt><dd>Woodingdean, East Sussex, UK</dd>
     </dl>
+    <a class="next" href="#home">Back to start &rarr;</a>
   </section>
 
-  <footer>
-    <span>&copy; 2026 Tom Awdry</span>
-    <span>EOF</span>
-  </footer>
+</main>
 
-</div>
+<footer>
+  <div><span><span class="key">Tom Awdry</span></span><span class="mid">2026</span></div>
+  <div><span><span class="key">@</span></span><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div>
+  <div class="print"><span><span class="key">Ctrl</span><span class="key">P</span></span><span class="mid">Print full CV</span></div>
+</footer>
+
 </body>
 </html>
