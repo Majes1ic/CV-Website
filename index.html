@@ -6,7 +6,15 @@
 <title>Tom Awdry. 2nd Line Helpdesk Engineer.</title>
 <meta name="description" content="Tom Awdry: 2nd Line Helpdesk Engineer. Microsoft 365, Azure, Windows Server, networking.">
 <meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/CommitMono-VF.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: "Commit Mono";
+    src: url("fonts/CommitMono-VF.woff2") format("woff2");
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
     --bg: #aaaaaa;
     --fg: #111111;
@@ -26,7 +34,7 @@
     font-family: var(--mono);
     font-size: 13px;
     line-height: 18px;
-    font-variant-ligatures: none;
+    font-feature-settings: "ss03", "ss04", "ss05";
   }
   ::selection { background: var(--fg); color: var(--bg); }
   a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
