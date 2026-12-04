@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Awdry. 2nd Line Helpdesk Engineer.</title>
+<meta name="description" content="Tom Awdry: 2nd Line Helpdesk Engineer. Microsoft 365, Azure, Windows Server, networking.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/CommitMono-VF.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Commit Mono"; src: url("../fonts/CommitMono-VF.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+  :root {
+    --bg: #aaaaaa; --fg: #111111; --mid: #3a3a3a;
+    /* dithered fills, after commitmono.com: 25 / 50 / 75 % of the text colour */
+    --d25: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d50: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%, var(--fg) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d75: repeating-conic-gradient(transparent 0% 25%, var(--fg) 0% 100%) 1px .5px / 2px 2px;
+    --step: 38ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Commit Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-feature-settings: "ss01", "ss03", "ss04", "ss05";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--mid); color: var(--fg); }
+
+  /* links and highlights: dithered, then denser on hover, solid when pressed */
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { background: var(--d25); text-decoration: none; }
+  a:active, a:focus-visible { background: var(--fg); color: var(--bg); text-decoration: none; outline: none; }
+  .hl { background: var(--d25); padding: 0 1px; }
+  .inv { background: var(--fg); color: var(--bg); padding: 0 2px; }
+  .key { display: inline-block; border: 1px solid currentColor; padding: 0 .4ch; line-height: 1.2; margin: 0 .6ch .3em 0; white-space: nowrap; }
+
+  /* terminal-style load: a short "Loading..." then lines print top to bottom */
+  .boot { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; background: var(--bg); color: var(--fg);
+          font-size: 13px; animation: hide 0s 420ms forwards; pointer-events: none; }
+  .boot span::after { content: "..."; animation: dots 400ms steps(1) infinite; }
+  [data-r] { visibility: hidden; animation: show 0s calc(420ms + var(--i) * var(--step)) forwards; }
+  @keyframes show { to { visibility: visible; } }
+  @keyframes hide { to { visibility: hidden; } }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .boot { display: none; } [data-r] { visibility: visible; animation: none; } html { scroll-behavior: auto; }
+  }
+  .tag { position: fixed; right: 12px; bottom: 10px; z-index: 40; font-size: 11px; line-height: 15px; padding: 2px 6px;
+         background: var(--bg); color: var(--fg); border: 1px solid var(--fg); }
+  @media print {
+    .boot, .tag { display: none; } [data-r] { visibility: visible; animation: none; }
+    html, body { background: #fff; }
+  }
+
+  @media (prefers-color-scheme: dark) { :root { --bg: #111111; --fg: #aaaaaa; --mid: #7a7a7a; } }
+  body { font-size: 13px; line-height: 18px; padding: 0 4ch 80px; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; flex-wrap: wrap; gap: 2px 3ch; padding: 16px 0 12px; }
+  nav a { text-decoration: none; padding: 0 1px; }
+  nav a:first-child { background: var(--d25); }
+  main { max-width: 64ch; }
+  header { padding: 72px 0 40px; }
+  h1, h2 { font-weight: 400; font-size: 26px; line-height: 34px; margin: 0; letter-spacing: -.01em; }
+  h2 { margin-bottom: 18px; }
+  h3 { font-size: inherit; margin: 0; font-weight: 700; }
+  section { padding: 44px 0 0; scroll-margin-top: 40px; }
+  p { margin: 0 0 18px; }
+  .lede { margin-top: 18px; max-width: 52ch; }
+  ul { list-style: none; margin: 0 0 18px; padding: 0; }
+  li { padding-left: 2ch; text-indent: -2ch; }
+  li::before { content: "\2022  "; white-space: pre; }
+  .label { display: inline-block; font-weight: 700; margin: 6px 0 2px; }
+  .rows { display: grid; grid-template-columns: 22ch 1fr; gap: 0 2ch; margin: 0; }
+  .rows dt { color: var(--mid); } .rows dd { margin: 0 0 8px; }
+  .job { margin-bottom: 22px; } .job .meta { color: var(--mid); } .job ul { margin: 4px 0 0; }
+  footer { margin-top: 60px; color: var(--mid); }
+  .cur { display: inline-block; width: 1ch; height: 1.1em; vertical-align: -3px; background: var(--fg); animation: blink 1s steps(1) infinite; }
+  @media (max-width: 640px) { body { padding: 0 2ch 60px; } .rows { grid-template-columns: 1fr; } header { padding-top: 40px; } }
+</style>
+</head>
+<body>
+<div class="boot" aria-hidden="true"><span>Loading</span></div>
+<nav data-r style="--i:0" aria-label="Sections"><a href="#top">01 Home</a><a href="#about">02 About</a><a href="#skills">03 Skills</a><a href="#experience">04 Experience</a><a href="#education">05 Education</a><a href="#contact">06 Contact</a></nav><main id="top">
+<header><h1 data-r style="--i:1">Tom Awdry.<br>2nd Line Helpdesk Engineer.</h1><p class="lede" data-r style="--i:2">Escalation point for a team of ten 2nd line engineers, supporting hundreds of client environments across Microsoft 365, Azure, Windows Server and networking.</p>
+<p data-r style="--i:3"><span class="label hl">Currently</span><br>Focus Group, since Sep 2025. Based in Woodingdean, East Sussex. Open to new opportunities.</p>
+<p data-r style="--i:4"><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></p></header>
+<section id="about"><h2 data-r style="--i:5">02 About</h2><p data-r style="--i:6">I&rsquo;m a growth-driven individual with a vision of being involved in a brighter future, using my IT expertise to make meaningful, positive impacts on the world. I enjoy challenges, performing under pressure and making a difference where I can, with a strong customer-service focus.</p><p data-r style="--i:7">Having spent time in IT at two MSPs supporting hundreds of unique environments for clients of many sizes across different sectors, as well as my own Linux setup at home, I have become an escalation point for my team of ten 2nd line engineers and am looking to continue this growth.</p><p data-r style="--i:8">I&rsquo;m pursuing opportunities to be part of a team that values doing things properly.</p>
+<p data-r style="--i:9"><span class="label hl">Outside work</span><br>Sport / Leading Scouts / The sea / Space and the future</p></section>
+<section id="skills"><h2 data-r style="--i:10">03 Skills</h2><dl class="rows"><dt data-r style="--i:11">Microsoft 365</dt><dd data-r style="--i:12">Exchange Online, Entra ID, Intune, SharePoint, Teams, Defender</dd><dt data-r style="--i:13">Windows Desktop</dt><dd data-r style="--i:14">Software, driver and hardware troubleshooting. Application and device deployment through Autopilot</dd><dt data-r style="--i:15">Windows Server &amp; AD</dt><dd data-r style="--i:16">DC, Group Policy, DNS, DHCP, RDS (on-prem &amp; cloud), file services</dd><dt data-r style="--i:17">Networking</dt><dd data-r style="--i:18">VPNs, routing/switching, firewalls (incl. Cisco, UniFi, SonicWall, Aruba, DrayTek and MikroTik), VLANs</dd><dt data-r style="--i:19">Domains</dt><dd data-r style="--i:20">Email records (MX, SPF, DMARC, DKIM), A and CNAME management</dd><dt data-r style="--i:21">Azure</dt><dd data-r style="--i:22">VMs, AVD golden images, storage, identity, networking, app services</dd><dt data-r style="--i:23">Scripting</dt><dd data-r style="--i:24">PowerShell, Batch and shell scripting</dd><dt data-r style="--i:25">Frameworks</dt><dd data-r style="--i:26">Zero Trust, least privilege, RBAC and how they are implemented in a 365 environment</dd><dt data-r style="--i:27">Documentation</dt><dd data-r style="--i:28">In-house knowledge base articles for engineers, and client-facing documentation for projects to relieve pressure on the desk</dd><dt data-r style="--i:29">Other</dt><dd data-r style="--i:30">Escalation management, root cause analysis, incident prioritisation, managing client expectations, and technical communication with non-technical stakeholders</dd></dl></section>
+<section id="experience"><h2 data-r style="--i:30">04 Experience</h2>
+<div class="job"><h3 data-r style="--i:30">Focus Group</h3><div class="meta" data-r style="--i:30">2nd Line Helpdesk Engineer. Sep 2025 &ndash; Present.</div><ul><li data-r style="--i:30">Apply deep technical expertise across all IT areas to resolve complex major incidents and tickets escalated by 2nd line colleagues.</li><li data-r style="--i:30">Mentor and train new and existing 2nd line engineers.</li><li data-r style="--i:30">Support larger enterprise clients with more complex environments, adapting technical and communication approaches to different business needs and stakeholders.</li></ul></div>
+<div class="job"><h3 data-r style="--i:30">Trident</h3><div class="meta" data-r style="--i:30">1st Line Helpdesk Consultant. Oct 2024 &ndash; Aug 2025.</div><ul><li data-r style="--i:30">Completed multiple Microsoft (MS-900, AZ-900, AI-900, SC-200, AZ-104) and CompTIA (Network+, Security+) certifications alongside full-time work.</li><li data-r style="--i:30">Attended client sites, gaining hands-on support experience and strengthening face-to-face client relationships.</li></ul></div>
+<div class="job"><h3 data-r style="--i:30">Trident</h3><div class="meta" data-r style="--i:30">Apprentice Support Consultant. Oct 2023 &ndash; Oct 2024.</div><ul><li data-r style="--i:30">Developed core ticket management and prioritisation skills within ITIL-aligned processes, triaging and managing workload in SLA-driven environments.</li><li data-r style="--i:30">Built professional client communication skills, translating technical issues into clear, non-technical explanations.</li></ul></div>
+<div class="job"><h3 data-r style="--i:30">Montefiore Hospital</h3><div class="meta" data-r style="--i:30">Theatre Healthcare Assistant. Jun 2022 &ndash; Sep 2023.</div><ul><li data-r style="--i:30">Performed reliably under pressure in a fast-paced clinical environment where outcomes directly affected patients.</li><li data-r style="--i:30">Worked as part of a multidisciplinary theatre team, contributing to smooth and safe patient operations.</li></ul></div>
+</section>
+<section id="education"><h2 data-r style="--i:30">05 Education</h2><p data-r style="--i:30"><span class="label hl">Certifications</span><br><span class="key">MS-900</span><span class="key">AZ-900</span><span class="key">AI-900</span><span class="key">SC-200</span><span class="key">AZ-104</span><span class="key">Network+</span><span class="key">Security+</span></p><dl class="rows"><dt data-r style="--i:30">Apprenticeship</dt><dd data-r style="--i:30">Level 3 IT Support Technician. Distinction.</dd><dt data-r style="--i:30">A-Levels</dt><dd data-r style="--i:30">Computer Science, Physics, AS Psychology</dd><dt data-r style="--i:30">GCSE</dt><dd data-r style="--i:30">English 8, 8. Maths 7.</dd></dl></section>
+<section id="contact"><h2 data-r style="--i:30">06 Contact</h2><dl class="rows"><dt data-r style="--i:30">Email</dt><dd data-r style="--i:30"><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></dd><dt data-r style="--i:30">Location</dt><dd data-r style="--i:30">Woodingdean, East Sussex, UK</dd></dl></section>
+<footer data-r style="--i:30">tom@awdry:~$ <span class="cur" aria-hidden="true"></span></footer></main>
+<div class="tag">Variant 01 / 11 &middot; Index &middot; <a href="./">all variants</a> &middot; <a href="../">live CV</a></div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Tom Awdry - CV
 
-Single-file, HTML/CSS-only CV site with a subtle terminal-inspired design.
+Single-file, HTML/CSS-only CV site laid out like a technical datasheet, with a terminal-style load.
 
 Open `index.html` in a browser, or host it on any static host (e.g. GitHub Pages: Settings > Pages > Deploy from branch `main`).
 
