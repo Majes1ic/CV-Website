@@ -90,7 +90,7 @@
   .job li::before { color: #AA8B62; }
   .cert .ms small { color: #668398; } .cert .ct small { color: #A65D55; }
 
-  /* surround is darker than the sheet so the page reads as a document on a desk */
+  /* a backdrop behind the sheet so the page reads as paper on a desk */
   body { padding-top: 60px; }
   .boot { color: #EAE6D9; }
   .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.35); }
@@ -100,20 +100,23 @@
   .cert > div { border-top: 4px solid #668398; }
   .cert > div.ct { border-top-color: #A65D55; }
   .cert > div small { color: var(--mid) !important; }
+  :root:has(.mode-cb:checked) { --bg: #161815; --sheet: #2F332D; --fg: #EAE6D9; --mid: #B9B5A8; --line: #8C8F86; --h1: #F4F1E8; }
+  :root:has(.mode-cb:checked) .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.6); }
+  :root:has(.mode-cb:checked) .head .st { background: var(--fg); color: var(--sheet); }
+  :root:has(.mode-cb:checked) .cert > div { border-top-color: #668398; }
+  :root:has(.mode-cb:checked) .cert > div.ct { border-top-color: #A65D55; }
+  :root:has(.mode-cb:checked) .job li::before { color: #C9A97C; }
+  :root:has(.mode-cb:checked) .boot { color: var(--fg); }
+
   /* dark mode: a checkbox drives it, so the button works without JavaScript */
   .mode-cb { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .mode-btn { position: fixed; top: 16px; right: 16px; z-index: 45; cursor: pointer; user-select: none;
               font-size: 12px; line-height: 16px; padding: 4px 8px; background: var(--sheet); color: var(--fg); border: 1px solid var(--line); }
   .mode-btn .key { margin: 0 .8ch 0 0; line-height: 14px; }
   .mode-btn:hover { background: var(--d25), var(--sheet); }
-  .mode-cb:focus-visible + .mode-btn { outline: 2px solid #668398; outline-offset: 2px; }
+  .mode-cb:focus-visible + .mode-btn { outline: 2px solid var(--fg); outline-offset: 2px; }
   .mode-btn .to-light, :root:has(.mode-cb:checked) .mode-btn .to-dark { display: none; }
   :root:has(.mode-cb:checked) .mode-btn .to-light { display: inline; }
-  :root:has(.mode-cb:checked) {
-    --bg: #161815; --sheet: #2F332D; --fg: #EAE6D9; --mid: #B9B5A8; --line: #8C8F86; --h1: #F4F1E8;
-  }
-  :root:has(.mode-cb:checked) .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.6); }
-  :root:has(.mode-cb:checked) .job li::before { color: #C9A97C; }
   @media print { .mode-btn { display: none; } }
 
   /* old-terminal print: each line types out left to right in a few hard steps as it appears */
@@ -173,6 +176,6 @@
 <div class="row bar" id="contact" data-r style="--i:30"><div style="--acc:#89758F">05 Contact</div></div>
 <div class="row two" data-r style="--i:31"><div><span class="lbl">Email</span></div><div><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div></div>
 <div class="row two" data-r style="--i:32"><div><span class="lbl">End of document</span></div><div>Tom Awdry &middot; Woodingdean, East Sussex, UK<span class="cur" aria-hidden="true"></span></div></div></div>
-<div class="tag">Variant 11 / 11 &middot; Ivory &middot; <a href="./">all variants</a> &middot; <a href="../">live CV</a></div>
+<div class="tag">Variant 11 / 12 &middot; Ivory &middot; <a href="./">all variants</a> &middot; <a href="../">live CV</a></div>
 </body>
 </html>

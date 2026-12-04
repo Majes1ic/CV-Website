@@ -10,7 +10,7 @@
 <style>
   @font-face { font-family: "Commit Mono"; src: url("fonts/CommitMono-VF.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
   :root {
-    --bg: #2B2E29; --fg: #262923; --mid: #4C5049;
+    --bg: #A7AAAD; --fg: #000000; --mid: #3d3d3d;
     /* dithered fills, after commitmono.com: 25 / 50 / 75 % of the text colour */
     --d25: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
     --d50: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%, var(--fg) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px;
@@ -54,11 +54,11 @@
     html, body { background: #fff; }
   }
 
-  :root { --sheet: #EAE6D9; --line: #262923; --acc: #71836A; --h1: #262923; --hlc: #71836A;
+  :root { --sheet: #FFFFFF; --line: #000000; --acc: #000000; --h1: #000000; --hlc: #000000;
     --a25: repeating-conic-gradient(var(--acc) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
     --a50: repeating-conic-gradient(var(--acc) 0% 25%, transparent 0% 50%, var(--acc) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px; }
   ::selection { background: var(--acc); color: var(--sheet); }
-  .bar > div { background: var(--acc); color: #F4F1E8; }
+  .bar > div { background: var(--a25); }
 
   body { font-size: 12px; line-height: 16px; padding: 28px 3ch 80px; }
   .sheet { max-width: 1040px; margin: 0 auto; border: 1px solid var(--line); background: var(--sheet); }
@@ -87,33 +87,34 @@
     .head, .two, .job { grid-template-columns: 1fr; } .row > div { border-left: 0; border-top: 1px dotted var(--line); }
     .row > div:first-child { border-top: 0; } .cert { grid-template-columns: repeat(3, 1fr); }
   }
-  .job li::before { color: #AA8B62; }
-  .cert .ms small { color: #668398; } .cert .ct small { color: #A65D55; }
 
-  /* surround is darker than the sheet so the page reads as a document on a desk */
+  /* a backdrop behind the sheet so the page reads as paper on a desk */
   body { padding-top: 60px; }
-  .boot { color: #EAE6D9; }
-  .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.35); }
+  .boot { color: #000000; }
+  .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.28); }
   .lbl { color: var(--mid); font-weight: 600; }
   .bar > div { font-size: 12.5px; }
-  .head .st { display: inline-block; background: #71836A; color: #F4F1E8; padding: 0 4px; }
-  .cert > div { border-top: 4px solid #668398; }
-  .cert > div.ct { border-top-color: #A65D55; }
+  .head .st { display: inline-block; background: #000000; color: #FFFFFF; padding: 0 4px; }
+  .cert > div { border-top: 4px solid #000000; }
+  .cert > div.ct { border-top-color: #000000; }
   .cert > div small { color: var(--mid) !important; }
+  :root:has(.mode-cb:checked) { --bg: #2A2B2C; --sheet: #0B0B0B; --fg: #F2F2F2; --mid: #B8B8B8; --line: #F2F2F2; --h1: #FFFFFF; --acc: #F2F2F2; }
+  :root:has(.mode-cb:checked) .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.6); }
+  :root:has(.mode-cb:checked) .head .st { background: var(--fg); color: var(--sheet); }
+  :root:has(.mode-cb:checked) .cert > div { border-top-color: #F2F2F2; }
+  :root:has(.mode-cb:checked) .cert > div.ct { border-top-color: #F2F2F2; }
+  :root:has(.mode-cb:checked) .job li::before { color: #F2F2F2; }
+  :root:has(.mode-cb:checked) .boot { color: var(--fg); }
+
   /* dark mode: a checkbox drives it, so the button works without JavaScript */
   .mode-cb { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .mode-btn { position: fixed; top: 16px; right: 16px; z-index: 45; cursor: pointer; user-select: none;
               font-size: 12px; line-height: 16px; padding: 4px 8px; background: var(--sheet); color: var(--fg); border: 1px solid var(--line); }
   .mode-btn .key { margin: 0 .8ch 0 0; line-height: 14px; }
   .mode-btn:hover { background: var(--d25), var(--sheet); }
-  .mode-cb:focus-visible + .mode-btn { outline: 2px solid #668398; outline-offset: 2px; }
+  .mode-cb:focus-visible + .mode-btn { outline: 2px solid var(--fg); outline-offset: 2px; }
   .mode-btn .to-light, :root:has(.mode-cb:checked) .mode-btn .to-dark { display: none; }
   :root:has(.mode-cb:checked) .mode-btn .to-light { display: inline; }
-  :root:has(.mode-cb:checked) {
-    --bg: #161815; --sheet: #2F332D; --fg: #EAE6D9; --mid: #B9B5A8; --line: #8C8F86; --h1: #F4F1E8;
-  }
-  :root:has(.mode-cb:checked) .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.6); }
-  :root:has(.mode-cb:checked) .job li::before { color: #C9A97C; }
   @media print { .mode-btn { display: none; } }
 
   /* old-terminal print: each line types out left to right in a few hard steps as it appears */
@@ -145,10 +146,10 @@
 <div class="row title"><div><h1 data-r style="--i:1">Tom Awdry</h1><div class="sub" data-r style="--i:2">2nd Line Helpdesk Engineer &mdash; Woodingdean, East Sussex</div></div></div>
 <div class="row two" data-r style="--i:3"><div><span class="lbl">Summary</span></div><div>Escalation point for a team of ten 2nd line engineers, supporting hundreds of client environments across Microsoft 365, Azure, Windows Server and networking.</div></div>
 <div class="row two" data-r style="--i:4"><div><span class="lbl">Contact</span></div><div><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div></div>
-<div class="row bar" id="profile" data-r style="--i:5"><div style="--acc:#71836A">01 Profile</div></div>
+<div class="row bar" id="profile" data-r style="--i:5"><div>01 Profile</div></div>
 <div class="row two" data-r style="--i:6"><div><span class="lbl">About</span></div><div><p>I&rsquo;m a growth-driven individual with a vision of being involved in a brighter future, using my IT expertise to make meaningful, positive impacts on the world. I enjoy challenges, performing under pressure and making a difference where I can, with a strong customer-service focus.</p><p>Having spent time in IT at two MSPs supporting hundreds of unique environments for clients of many sizes across different sectors, as well as my own Linux setup at home, I have become an escalation point for my team of ten 2nd line engineers and am looking to continue this growth.</p><p>I&rsquo;m pursuing opportunities to be part of a team that values doing things properly.</p></div></div>
 <div class="row two" data-r style="--i:7"><div><span class="lbl">Interests</span></div><div>Sport &middot; Leading Scouts &middot; The sea &middot; Space and the future</div></div>
-<div class="row bar" id="skills" data-r style="--i:8"><div style="--acc:#668398">02 Technical specification</div></div>
+<div class="row bar" id="skills" data-r style="--i:8"><div>02 Technical specification</div></div>
 <div class="row two" data-r style="--i:9"><div>Microsoft 365</div><div>Exchange Online, Entra ID, Intune, SharePoint, Teams, Defender</div></div>
 <div class="row two" data-r style="--i:10"><div>Windows Desktop</div><div>Software, driver and hardware troubleshooting. Application and device deployment through Autopilot</div></div>
 <div class="row two" data-r style="--i:11"><div>Windows Server &amp; AD</div><div>DC, Group Policy, DNS, DHCP, RDS (on-prem &amp; cloud), file services</div></div>
@@ -159,18 +160,18 @@
 <div class="row two" data-r style="--i:16"><div>Frameworks</div><div>Zero Trust, least privilege, RBAC and how they are implemented in a 365 environment</div></div>
 <div class="row two" data-r style="--i:17"><div>Documentation</div><div>In-house knowledge base articles for engineers, and client-facing documentation for projects to relieve pressure on the desk</div></div>
 <div class="row two" data-r style="--i:18"><div>Other</div><div>Escalation management, root cause analysis, incident prioritisation, managing client expectations, and technical communication with non-technical stakeholders</div></div>
-<div class="row bar" id="experience" data-r style="--i:19"><div style="--acc:#A65D55">03 Service history</div></div>
+<div class="row bar" id="experience" data-r style="--i:19"><div>03 Service history</div></div>
 <div class="row job" data-r style="--i:20"><div><span class="lbl">Period</span></div><div><span class="lbl">Organisation / role</span></div><div><span class="lbl">Notes</span></div></div>
 <div class="row job" data-r style="--i:21"><div>Sep 2025 &ndash;<br>Present</div><div><b>Focus Group</b><br>2nd Line Helpdesk Engineer</div><div><ul><li>Apply deep technical expertise across all IT areas to resolve complex major incidents and tickets escalated by 2nd line colleagues.</li><li>Mentor and train new and existing 2nd line engineers.</li><li>Support larger enterprise clients with more complex environments, adapting technical and communication approaches to different business needs and stakeholders.</li></ul></div></div>
 <div class="row job" data-r style="--i:22"><div>Oct 2024 &ndash;<br>Aug 2025</div><div><b>Trident</b><br>1st Line Helpdesk Consultant</div><div><ul><li>Completed multiple Microsoft (MS-900, AZ-900, AI-900, SC-200, AZ-104) and CompTIA (Network+, Security+) certifications alongside full-time work.</li><li>Attended client sites, gaining hands-on support experience and strengthening face-to-face client relationships.</li></ul></div></div>
 <div class="row job" data-r style="--i:23"><div>Oct 2023 &ndash;<br>Oct 2024</div><div><b>Trident</b><br>Apprentice Support Consultant</div><div><ul><li>Developed core ticket management and prioritisation skills within ITIL-aligned processes, triaging and managing workload in SLA-driven environments.</li><li>Built professional client communication skills, translating technical issues into clear, non-technical explanations.</li></ul></div></div>
 <div class="row job" data-r style="--i:24"><div>Jun 2022 &ndash;<br>Sep 2023</div><div><b>Montefiore Hospital</b><br>Theatre Healthcare Assistant</div><div><ul><li>Performed reliably under pressure in a fast-paced clinical environment where outcomes directly affected patients.</li><li>Worked as part of a multidisciplinary theatre team, contributing to smooth and safe patient operations.</li></ul></div></div>
-<div class="row bar" id="education" data-r style="--i:25"><div style="--acc:#668C83">04 Certification</div></div>
+<div class="row bar" id="education" data-r style="--i:25"><div>04 Certification</div></div>
 <div class="row cert" data-r style="--i:26"><div class="ms">MS-900<small>Microsoft</small></div><div class="ms">AZ-900<small>Microsoft</small></div><div class="ms">AI-900<small>Microsoft</small></div><div class="ms">SC-200<small>Microsoft</small></div><div class="ms">AZ-104<small>Microsoft</small></div><div class="ct">Network+<small>CompTIA</small></div><div class="ct">Security+<small>CompTIA</small></div></div>
 <div class="row two" data-r style="--i:27"><div>Apprenticeship</div><div>Level 3 IT Support Technician. Distinction.</div></div>
 <div class="row two" data-r style="--i:28"><div>A-Levels</div><div>Computer Science, Physics, AS Psychology</div></div>
 <div class="row two" data-r style="--i:29"><div>GCSE</div><div>English 8, 8. Maths 7.</div></div>
-<div class="row bar" id="contact" data-r style="--i:30"><div style="--acc:#89758F">05 Contact</div></div>
+<div class="row bar" id="contact" data-r style="--i:30"><div>05 Contact</div></div>
 <div class="row two" data-r style="--i:31"><div><span class="lbl">Email</span></div><div><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div></div>
 <div class="row two" data-r style="--i:32"><div><span class="lbl">End of document</span></div><div>Tom Awdry &middot; Woodingdean, East Sussex, UK<span class="cur" aria-hidden="true"></span></div></div></div>
 
