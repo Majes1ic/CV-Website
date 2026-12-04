@@ -10,7 +10,7 @@
 <style>
   @font-face { font-family: "Commit Mono"; src: url("../fonts/CommitMono-VF.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
   :root {
-    --bg: #EAE6D9; --fg: #343832; --mid: #6d7068;
+    --bg: #2B2E29; --fg: #262923; --mid: #4C5049;
     /* dithered fills, after commitmono.com: 25 / 50 / 75 % of the text colour */
     --d25: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
     --d50: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%, var(--fg) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px;
@@ -54,11 +54,11 @@
     html, body { background: #fff; }
   }
 
-  :root { --sheet: #EAE6D9; --line: #343832; --acc: #71836A; --h1: #343832; --hlc: #71836A;
+  :root { --sheet: #EAE6D9; --line: #262923; --acc: #71836A; --h1: #262923; --hlc: #71836A;
     --a25: repeating-conic-gradient(var(--acc) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
     --a50: repeating-conic-gradient(var(--acc) 0% 25%, transparent 0% 50%, var(--acc) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px; }
   ::selection { background: var(--acc); color: var(--sheet); }
-  .bar > div { background: repeating-conic-gradient(var(--acc) 0% 25%, transparent 0% 50%, var(--acc) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px; }
+  .bar > div { background: var(--acc); color: #F4F1E8; }
 
   body { font-size: 12px; line-height: 16px; padding: 28px 3ch 80px; }
   .sheet { max-width: 1040px; margin: 0 auto; border: 1px solid var(--line); background: var(--sheet); }
@@ -90,6 +90,32 @@
   .job li::before { color: #AA8B62; }
   .cert .ms small { color: #668398; } .cert .ct small { color: #A65D55; }
 
+  /* surround is darker than the sheet so the page reads as a document on a desk */
+  body { padding-top: 60px; }
+  .boot { color: #EAE6D9; }
+  .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.35); }
+  .lbl { color: var(--mid); font-weight: 600; }
+  .bar > div { font-size: 12.5px; }
+  .head .st { display: inline-block; background: #71836A; color: #F4F1E8; padding: 0 4px; }
+  .cert > div { border-top: 4px solid #668398; }
+  .cert > div.ct { border-top-color: #A65D55; }
+  .cert > div small { color: var(--mid) !important; }
+  /* dark mode: a checkbox drives it, so the button works without JavaScript */
+  .mode-cb { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .mode-btn { position: fixed; top: 16px; right: 16px; z-index: 45; cursor: pointer; user-select: none;
+              font-size: 12px; line-height: 16px; padding: 4px 8px; background: var(--sheet); color: var(--fg); border: 1px solid var(--line); }
+  .mode-btn .key { margin: 0 .8ch 0 0; line-height: 14px; }
+  .mode-btn:hover { background: var(--d25), var(--sheet); }
+  .mode-cb:focus-visible + .mode-btn { outline: 2px solid #668398; outline-offset: 2px; }
+  .mode-btn .to-light, :root:has(.mode-cb:checked) .mode-btn .to-dark { display: none; }
+  :root:has(.mode-cb:checked) .mode-btn .to-light { display: inline; }
+  :root:has(.mode-cb:checked) {
+    --bg: #161815; --sheet: #2F332D; --fg: #EAE6D9; --mid: #B9B5A8; --line: #8C8F86; --h1: #F4F1E8;
+  }
+  :root:has(.mode-cb:checked) .sheet { box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0,0,0,.6); }
+  :root:has(.mode-cb:checked) .job li::before { color: #C9A97C; }
+  @media print { .mode-btn { display: none; } }
+
   /* old-terminal print: each line types out left to right in a few hard steps as it appears */
   [data-r] { animation: show 0s calc(420ms + var(--i) * var(--step)) forwards, type 140ms steps(7, end) calc(420ms + var(--i) * var(--step)) backwards; }
   @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -100,6 +126,21 @@
 </head>
 <body>
 <div class="boot" aria-hidden="true"><span>Loading</span></div>
+<input type="checkbox" id="mode" class="mode-cb" aria-label="Dark mode">
+<label for="mode" class="mode-btn" title="Toggle dark mode (M)"><span class="key">M</span><span class="to-dark">Dark mode</span><span class="to-light">Light mode</span></label>
+<script>
+(function () {
+  var c = document.getElementById("mode"), s = null;
+  try { s = localStorage.getItem("mode"); } catch (e) {}
+  c.checked = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  c.addEventListener("change", function () { try { localStorage.setItem("mode", c.checked ? "dark" : "light"); } catch (e) {} });
+  addEventListener("keydown", function (e) {
+    if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || (e.target === c && (e.key === "m" || e.key === "M"))) {
+      c.checked = !c.checked; c.dispatchEvent(new Event("change"));
+    }
+  });
+})();
+</script>
 <div class="sheet"><div class="row head" data-r style="--i:0"><div><span class="lbl">Document</span>Curriculum vitae</div><div><span class="lbl">Subject</span>Tom Awdry</div><div><span class="lbl">Revision</span>2026.12</div><div><span class="lbl">Status</span><span class="st">Open to work</span></div></div>
 <div class="row title"><div><h1 data-r style="--i:1">Tom Awdry</h1><div class="sub" data-r style="--i:2">2nd Line Helpdesk Engineer &mdash; Woodingdean, East Sussex</div></div></div>
 <div class="row two" data-r style="--i:3"><div><span class="lbl">Summary</span></div><div>Escalation point for a team of ten 2nd line engineers, supporting hundreds of client environments across Microsoft 365, Azure, Windows Server and networking.</div></div>
