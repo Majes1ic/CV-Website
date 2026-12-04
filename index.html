@@ -10,7 +10,7 @@
 <style>
   @font-face { font-family: "Commit Mono"; src: url("fonts/CommitMono-VF.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
   :root {
-    --bg: #A7AAAD; --fg: #000000; --mid: #3d3d3d;
+    --bg: #E4E5E6; --fg: #000000; --mid: #1f1f1f;
     /* dithered fills, after commitmono.com: 25 / 50 / 75 % of the text colour */
     --d25: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
     --d50: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%, var(--fg) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px;
@@ -103,14 +103,14 @@
     .row > div { padding: 8px 1.2ch; }
   }
   .boot { color: #000000; }
-  .sheet { box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+  .sheet { box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.12); }
   .lbl { color: var(--mid); font-weight: 600; }
   .bar > div { font-size: 12.5px; }
   .head .st { display: inline-block; background: #000000; color: #FFFFFF; padding: 0 4px; }
   .cert > div { border-top: 4px solid #000000; }
   .cert > div.ct { border-top-color: #000000; }
   .cert > div small { color: var(--mid) !important; }
-  :root:has(.mode-cb:checked) { --bg: #2A2B2C; --sheet: #0B0B0B; --fg: #F2F2F2; --mid: #B8B8B8; --line: #F2F2F2; --h1: #FFFFFF; --acc: #F2F2F2; }
+  :root:has(.mode-cb:checked) { --bg: #1B1B1B; --sheet: #0B0B0B; --fg: #F2F2F2; --mid: #DADADA; --line: #F2F2F2; --h1: #FFFFFF; --acc: #F2F2F2; }
   :root:has(.mode-cb:checked) .sheet { box-shadow: 0 0 0 1px #3a3b3c, 0 18px 50px rgba(0,0,0,.6); }
   :root:has(.mode-cb:checked) .head .st { background: var(--fg); color: var(--sheet); }
   :root:has(.mode-cb:checked) .cert > div { border-top-color: #F2F2F2; }
