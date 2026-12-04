@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOM AWDRY // PERSONNEL FILE</title>
+<meta name="description" content="Tom Awdry: 2nd Line Helpdesk Engineer. Microsoft 365, Azure, Windows Server, networking.">
+<style>
+  :root {
+    --bg: #050a06;
+    --phosphor: #4dff7a;
+    --dim: #1f8f3e;
+    --faint: #0f3d1c;
+    --amber: #ffb347;
+    --red: #ff5a4d;
+    --glow: 0 0 2px rgba(77,255,122,.9), 0 0 8px rgba(77,255,122,.45), 0 0 18px rgba(77,255,122,.2);
+  }
+  * { box-sizing: border-box; }
+  html { background: #000; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "IBM Plex Mono", "Fira Mono", "DejaVu Sans Mono", "Consolas", monospace;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--phosphor);
+    background: radial-gradient(ellipse at center, #0b1a0e 0%, var(--bg) 60%, #000 100%);
+    text-shadow: var(--glow);
+    letter-spacing: .02em;
+    animation: flicker 6s infinite steps(1);
+  }
+  ::selection { background: var(--phosphor); color: var(--bg); text-shadow: none; }
+
+  /* CRT overlays: scanlines, vignette, rolling bar */
+  body::before, body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10;
+  }
+  body::before {
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.35) 3px);
+  }
+  body::after {
+    background:
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(77,255,122,.06) 50%, transparent 100%);
+    background-size: 100% 100%, 100% 220px;
+    background-repeat: no-repeat;
+    animation: roll 7s linear infinite;
+  }
+  @keyframes roll { from { background-position: 0 0, 0 -220px; } to { background-position: 0 0, 0 110vh; } }
+  @keyframes flicker { 0%,100% { opacity: 1; } 47% { opacity: .96; } 48% { opacity: 1; } 83% { opacity: .93; } 84% { opacity: 1; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes boot { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes on { 0% { transform: scaleY(.005) scaleX(.6); filter: brightness(4); } 40% { transform: scaleY(.005) scaleX(1); } 100% { transform: none; filter: none; } }
+
+  a { color: var(--phosphor); text-decoration: none; }
+  a:hover, a:focus-visible { background: var(--phosphor); color: var(--bg); text-shadow: none; outline: none; }
+
+  .screen {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 22px 60px;
+    animation: on .6s ease-out both;
+  }
+
+  /* Header bar */
+  .sys {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 18px;
+    border: 2px solid var(--phosphor);
+    padding: 6px 12px;
+    font-size: 13px; text-transform: uppercase; letter-spacing: .12em;
+    box-shadow: 0 0 12px rgba(77,255,122,.25), inset 0 0 12px rgba(77,255,122,.12);
+  }
+  .sys .warn { color: var(--amber); text-shadow: 0 0 6px rgba(255,179,71,.6); }
+  .blink { animation: blink 1.1s steps(1) infinite; }
+
+  nav.menu {
+    margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px;
+    font-size: 14px; text-transform: uppercase; letter-spacing: .1em;
+  }
+  nav.menu a::before { content: "["; color: var(--dim); }
+  nav.menu a::after  { content: "]"; color: var(--dim); }
+  nav.menu a:hover::before, nav.menu a:hover::after { color: var(--bg); }
+
+  /* Boot log */
+  .boot {
+    margin: 26px 0 8px; color: var(--dim); font-size: 13px;
+    white-space: pre-wrap; animation: boot 1.6s steps(12) .3s both;
+  }
+  .boot b { color: var(--phosphor); font-weight: normal; }
+
+  h1 {
+    margin: 18px 0 4px; font-size: clamp(34px, 7vw, 64px); line-height: 1.05;
+    letter-spacing: .06em; text-transform: uppercase; font-weight: 700;
+  }
+  h1 .cur {
+    display: inline-block; width: .55em; height: .9em; margin-left: .12em; vertical-align: -.08em;
+    background: var(--phosphor); box-shadow: var(--glow); animation: blink 1s steps(1) infinite;
+  }
+  .role { font-size: 16px; text-transform: uppercase; letter-spacing: .18em; color: var(--amber); text-shadow: 0 0 6px rgba(255,179,71,.6); }
+
+  /* Panels */
+  .panel {
+    position: relative;
+    margin: 34px 0 0;
+    border: 1px solid var(--dim);
+    padding: 22px 18px 16px;
+    background: linear-gradient(rgba(77,255,122,.03), rgba(77,255,122,0));
+  }
+  .panel::before, .panel::after {
+    content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid var(--phosphor);
+  }
+  .panel::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+  .panel::after  { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+  .panel > h2 {
+    position: absolute; top: -12px; left: 16px; margin: 0;
+    padding: 0 10px; background: var(--bg);
+    font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  }
+  .panel > h2 small { color: var(--dim); font-weight: normal; letter-spacing: .1em; }
+  .panel:target { border-color: var(--phosphor); box-shadow: 0 0 18px rgba(77,255,122,.25); }
+
+  p { margin: 0 0 12px; max-width: 78ch; }
+
+  .kv { display: grid; grid-template-columns: 190px 1fr; gap: 6px 18px; margin: 0; }
+  .kv dt { color: var(--amber); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; text-shadow: 0 0 6px rgba(255,179,71,.5); }
+  .kv dt::before { content: "> "; color: var(--dim); text-shadow: none; }
+  .kv dd { margin: 0; }
+
+  .job { margin: 0 0 22px; }
+  .job:last-child { margin-bottom: 4px; }
+  .job header {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 16px;
+    border-bottom: 1px dashed var(--dim); padding-bottom: 4px; margin-bottom: 8px;
+  }
+  .job .org { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .job .title { color: var(--amber); text-shadow: 0 0 6px rgba(255,179,71,.5); }
+  .job .date { color: var(--dim); font-size: 13px; text-transform: uppercase; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { position: relative; padding-left: 22px; margin: 0 0 6px; max-width: 80ch; }
+  li::before { content: "■"; position: absolute; left: 2px; font-size: 10px; top: 3px; color: var(--dim); }
+
+  .certs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .certs span {
+    border: 1px solid var(--phosphor); padding: 1px 8px; font-size: 13px; letter-spacing: .1em;
+  }
+  .certs span.c { border-color: var(--amber); color: var(--amber); text-shadow: 0 0 6px rgba(255,179,71,.5); }
+
+  .meter { display: grid; grid-template-columns: 190px 1fr; gap: 4px 18px; margin-top: 6px; font-size: 13px; }
+  .meter .bar { color: var(--phosphor); letter-spacing: 0; white-space: nowrap; overflow: hidden; }
+  .meter .bar i { font-style: normal; color: var(--faint); text-shadow: none; }
+
+  .prompt { margin-top: 36px; }
+  .prompt .cur { display: inline-block; width: 9px; height: 17px; vertical-align: -3px; background: var(--phosphor); animation: blink 1s steps(1) infinite; }
+
+  footer { margin-top: 30px; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .14em; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    .kv, .meter { grid-template-columns: 1fr; gap: 2px; }
+    .kv dd { margin-bottom: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
+  @media print {
+    body::before, body::after { display: none; }
+    body { background: #fff; color: #000; text-shadow: none; animation: none; }
+    * { color: #000 !important; text-shadow: none !important; box-shadow: none !important; }
+    .boot, nav.menu, .prompt, .sys { display: none; }
+    .panel { border-color: #000; break-inside: avoid; }
+    .panel > h2 { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<main class="screen">
+
+  <div class="sys">
+    <span>Personnel Terminal // Unit 07</span>
+    <span>Link: <span class="blink">&#9608;</span> Online</span>
+    <span class="warn">Clearance: Public</span>
+  </div>
+
+  <nav class="menu" aria-label="Sections">
+    <a href="#profile">/profile</a>
+    <a href="#expertise">/expertise</a>
+    <a href="#service">/service-record</a>
+    <a href="#education">/education</a>
+    <a href="#interests">/interests</a>
+    <a href="#contact">/contact</a>
+  </nav>
+
+<pre class="boot" aria-hidden="true">BIOS 4.12 .......................... <b>OK</b>
+MEMORY CHECK 65536K ................ <b>OK</b>
+MOUNTING /records/personnel ........ <b>OK</b>
+DECRYPTING FILE AWDRY.T ............ <b>OK</b>
+&gt; READY</pre>
+
+  <h1>Tom Awdry<span class="cur" aria-hidden="true"></span></h1>
+  <div class="role">2nd Line Helpdesk Engineer // Woodingdean, East Sussex</div>
+
+  <section class="panel" id="profile">
+    <h2>01 // Profile <small>about_me.txt</small></h2>
+    <p>I&rsquo;m a growth-driven individual with a vision of being involved in a brighter future, using my IT expertise to make meaningful, positive impacts on the world. I enjoy challenges, performing under pressure and making a difference where I can, with a strong customer-service focus.</p>
+    <p>Having spent time in IT at two MSPs supporting hundreds of unique environments for clients of many sizes across different sectors &mdash; plus my own Linux setup at home &mdash; I have become an escalation point for my team of ten 2nd line engineers, and I am looking to continue this growth. I am pursuing opportunities to be part of a team that values doing things properly.</p>
+  </section>
+
+  <section class="panel" id="expertise">
+    <h2>02 // Technical Expertise <small>capabilities.db</small></h2>
+    <dl class="kv">
+      <dt>Microsoft 365</dt><dd>Exchange Online, Entra ID, Intune, SharePoint, Teams, Defender</dd>
+      <dt>Windows Desktop</dt><dd>Software, driver and hardware troubleshooting. Application and device deployment through Autopilot</dd>
+      <dt>Windows Server / AD</dt><dd>DC, Group Policy, DNS, DHCP, RDS (on-prem &amp; cloud), file services</dd>
+      <dt>Networking</dt><dd>VPNs, routing/switching, firewalls (incl. Cisco, UniFi, SonicWall, Aruba, DrayTek and MikroTik), VLANs</dd>
+      <dt>Domains</dt><dd>Email records (MX, SPF, DMARC, DKIM), A and CNAME management</dd>
+      <dt>Azure</dt><dd>VMs, AVD golden images, storage, identity, networking, app services</dd>
+      <dt>Scripting</dt><dd>PowerShell, Batch and shell scripting</dd>
+      <dt>Frameworks</dt><dd>Zero Trust, least privilege, RBAC and how they are implemented in a 365 environment</dd>
+      <dt>Documentation</dt><dd>In-house knowledge base documentation for other engineers, and client-facing documentation for use during projects to relieve pressure on the desk</dd>
+      <dt>Other</dt><dd>Escalation management, root cause analysis, incident prioritisation, managing client expectations and technical communication with non-technical stakeholders</dd>
+    </dl>
+  </section>
+
+  <section class="panel" id="service">
+    <h2>03 // Service Record <small>employment.log</small></h2>
+
+    <article class="job">
+      <header>
+        <span><span class="org">Focus Group</span> &nbsp;<span class="title">2nd Line Helpdesk Engineer</span></span>
+        <span class="date">Sep 2025 &mdash; Present</span>
+      </header>
+      <ul>
+        <li>Deepened technical expertise across all IT fields, applying it to resolve complex major incidents and escalated tickets from colleagues in 2nd line.</li>
+        <li>Mentor and train new and current 2nd line engineers.</li>
+        <li>Supported larger enterprise clients with more complex environments, adapting technical and communication approaches to different business needs and stakeholders.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <span><span class="org">Trident</span> &nbsp;<span class="title">1st Line Helpdesk Consultant</span></span>
+        <span class="date">Oct 2024 &mdash; Aug 2025</span>
+      </header>
+      <ul>
+        <li>Built on foundations and completed multiple Microsoft (MS-900, AZ-900, AI-900, SC-200, AZ-104) and CompTIA (Network+, Security+) certifications alongside full-time work.</li>
+        <li>Attended client sites, learning hands-on support and strengthening face-to-face client relationships.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <span><span class="org">Trident</span> &nbsp;<span class="title">Apprentice Support Consultant</span></span>
+        <span class="date">Oct 2023 &mdash; Oct 2024</span>
+      </header>
+      <ul>
+        <li>Developed core ticket management and prioritisation skills within ITIL-aligned processes, learning to triage and manage workload in SLA-driven environments.</li>
+        <li>Built professional client communication skills, translating technical issues into clear, non-technical explanations.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <header>
+        <span><span class="org">Montefiore Hospital</span> &nbsp;<span class="title">Theatre Healthcare Assistant</span></span>
+        <span class="date">Jun 2022 &mdash; Sep 2023</span>
+      </header>
+      <ul>
+        <li>Performed reliably under pressure in a fast-paced clinical environment, where outcomes directly affected patients.</li>
+        <li>Worked effectively as part of a multidisciplinary theatre team, contributing to smooth and safe patient operations.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="panel" id="education">
+    <h2>04 // Education &amp; Certification <small>quals.dat</small></h2>
+    <div class="certs">
+      <span>MS-900</span><span>AZ-900</span><span>AI-900</span><span>SC-200</span><span>AZ-104</span>
+      <span class="c">CompTIA Network+</span><span class="c">CompTIA Security+</span>
+    </div>
+    <dl class="kv">
+      <dt>Apprenticeship</dt><dd>Level 3 IT Support Technician &mdash; Distinction</dd>
+      <dt>A-Levels</dt><dd>Computer Science, Physics, AS Psychology</dd>
+      <dt>GCSE</dt><dd>English 8, 8 &middot; Maths 7</dd>
+    </dl>
+  </section>
+
+  <section class="panel" id="interests">
+    <h2>05 // Hobbies &amp; Interests <small>offduty.txt</small></h2>
+    <div class="meter">
+      <span>SPORT</span><span class="bar">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;<i>&#9617;&#9617;&#9617;&#9617;&#9617;&#9617;</i></span>
+      <span>LEADING SCOUTS</span><span class="bar">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;<i>&#9617;&#9617;&#9617;&#9617;</i></span>
+      <span>THE SEA</span><span class="bar">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;<i>&#9617;&#9617;&#9617;&#9617;&#9617;</i></span>
+      <span>SPACE &amp; THE FUTURE</span><span class="bar">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>
+    </div>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2>06 // Contact <small>comms.cfg</small></h2>
+    <dl class="kv">
+      <dt>Email</dt><dd><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></dd>
+      <dt>Location</dt><dd>Woodingdean, East Sussex, UK</dd>
+      <dt>Status</dt><dd><span class="role" style="font-size:inherit;letter-spacing:.08em">Open to opportunities</span></dd>
+    </dl>
+  </section>
+
+  <div class="prompt">tom@awdry:~$ <span class="cur" aria-hidden="true"></span></div>
+
+  <footer>
+    <span>End of file // AWDRY.T</span>
+    <span>Terminal session secure</span>
+  </footer>
+
+</main>
+</body>
+</html>
