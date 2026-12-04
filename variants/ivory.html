@@ -122,8 +122,22 @@
 
   /* dark mode: a checkbox drives it, so the button works without JavaScript */
   .mode-cb { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .mode-btn { position: fixed; top: 16px; right: 16px; z-index: 45; cursor: pointer; user-select: none;
-              font-size: 12px; line-height: 16px; padding: 4px 8px; background: var(--sheet); color: var(--fg); border: 1px solid var(--line); }
+  .ctl { position: fixed; top: 16px; right: 16px; z-index: 45; display: flex; gap: 8px; }
+  .mode-btn { cursor: pointer; user-select: none; font: inherit; font-size: 12px; line-height: 16px; padding: 4px 8px;
+              background: var(--sheet); color: var(--fg); border: 1px solid var(--line); }
+  .keys-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .vhelp { position: fixed; top: 52px; right: 16px; z-index: 46; width: min(440px, calc(100vw - 32px));
+           background: var(--sheet); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.25); font-size: 12px; line-height: 16px; }
+  .vhelp[hidden] { display: none; }
+  .vhelp .vhead { display: flex; justify-content: space-between; padding: 6px 1.5ch; background: var(--d25); border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: .06em; }
+  .vhelp dl { display: grid; grid-template-columns: 12ch 1fr; gap: 6px 2ch; margin: 0; padding: 10px 1.5ch 12px; }
+  .vhelp dt { white-space: nowrap; } .vhelp dd { margin: 0; }
+  .vhelp .key { margin: 0 .4ch 0 0; }
+  .vstat { position: fixed; left: 16px; bottom: 14px; z-index: 45; font-size: 12px; line-height: 16px; padding: 3px 8px;
+           background: var(--fg); color: var(--sheet); visibility: hidden; }
+  .vstat.on { visibility: visible; }
+  @media (max-width: 760px) { .keys-btn { display: none; } }
+  @media print { .ctl, .vhelp, .vstat { display: none; } }
   .mode-btn .key { margin: 0 .8ch 0 0; line-height: 14px; }
   .mode-btn:hover { background: var(--d25), var(--sheet); }
   .mode-cb:focus-visible + .mode-btn { outline: 2px solid var(--fg); outline-offset: 2px; }
@@ -142,17 +156,76 @@
 <body>
 <div class="boot" aria-hidden="true"><span>Loading</span></div>
 <input type="checkbox" id="mode" class="mode-cb" aria-label="Dark mode">
+<div class="ctl">
+<button type="button" class="mode-btn keys-btn" id="keys-btn" aria-haspopup="dialog" title="Keyboard shortcuts (?)"><span class="key">?</span>Keys</button>
 <label for="mode" class="mode-btn" title="Toggle dark mode (M)"><span class="key">M</span><span class="to-dark">Dark mode</span><span class="to-light">Light mode</span></label>
+</div>
+<div class="vhelp" id="vhelp" role="dialog" aria-label="Keyboard shortcuts" hidden>
+  <div class="vhead"><b>Keyboard shortcuts</b><span>vim style</span></div>
+  <dl>
+    <dt><span class="key">j</span><span class="key">k</span></dt><dd>Scroll down / up</dd>
+    <dt><span class="key">d</span><span class="key">u</span></dt><dd>Half page down / up (also Ctrl-d / Ctrl-u)</dd>
+    <dt><span class="key">gg</span><span class="key">G</span></dt><dd>Top / bottom</dd>
+    <dt><span class="key">]</span><span class="key">[</span></dt><dd>Next / previous section (also } and {)</dd>
+    <dt><span class="key">1</span>&ndash;<span class="key">5</span></dt><dd>Jump to section</dd>
+    <dt><span class="key">yy</span></dt><dd>Copy email address</dd>
+    <dt><span class="key">m</span></dt><dd>Dark / light mode</dd>
+    <dt><span class="key">?</span><span class="key">Esc</span></dt><dd>Show / hide this list</dd>
+  </dl>
+</div>
+<div class="vstat" id="vstat" aria-live="polite"></div>
 <script>
 (function () {
   var c = document.getElementById("mode"), s = null;
   try { s = localStorage.getItem("mode"); } catch (e) {}
   c.checked = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   c.addEventListener("change", function () { try { localStorage.setItem("mode", c.checked ? "dark" : "light"); } catch (e) {} });
+
+  var help = document.getElementById("vhelp"), stat = document.getElementById("vstat"), btn = document.getElementById("keys-btn");
+  var ids = ["profile", "skills", "experience", "education", "contact"], pending = "", pendT, statT;
+  function say(msg) { stat.textContent = msg; stat.classList.add("on"); clearTimeout(statT); statT = setTimeout(function () { stat.classList.remove("on"); }, 1600); }
+  function toggleHelp(show) { help.hidden = show === undefined ? !help.hidden : !show; }
+  btn.addEventListener("click", function () { toggleHelp(); });
+  function by(y) { scrollBy({ top: y, behavior: "instant" }); }
+  function go(id, i) { var el = document.getElementById(id); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); say((i + 1) + "/" + ids.length + "  " + el.textContent.replace(/^\s*\d+\s*/, "").trim()); } }
+  function current() { var n = -1; ids.forEach(function (id, i) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 40) n = i; }); return n; }
+
   addEventListener("keydown", function (e) {
-    if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || (e.target === c && (e.key === "m" || e.key === "M"))) {
-      c.checked = !c.checked; c.dispatchEvent(new Event("change"));
+    var k = e.key, t = e.target;
+    if (e.metaKey || e.altKey) return;
+    if (/^(TEXTAREA|SELECT)$/.test(t.tagName) || (t.tagName === "INPUT" && t !== c) || t.isContentEditable) return;
+    var half = innerHeight / 2, done = true;
+    if (e.ctrlKey) {
+      if (k === "d") by(half); else if (k === "u") by(-half); else return;
+      e.preventDefault(); return;
     }
+    if (pending) {
+      var combo = pending + k; pending = ""; clearTimeout(pendT);
+      if (combo === "gg") { scrollTo({ top: 0, behavior: "smooth" }); say("Top"); e.preventDefault(); return; }
+      if (combo === "yy") {
+        var mail = "tom@awdry.uk";
+        if (navigator.clipboard) navigator.clipboard.writeText(mail).then(function () { say("\"" + mail + "\" yanked"); }, function () { say(mail); });
+        else say(mail);
+        e.preventDefault(); return;
+      }
+      if (combo === "]]") { k = "]"; } else if (combo === "[[") { k = "["; }
+    }
+    if (k === "g" || k === "y") { pending = k; pendT = setTimeout(function () { pending = ""; }, 700); e.preventDefault(); return; }
+    switch (k) {
+      case "j": by(64); break;
+      case "k": by(-64); break;
+      case "d": by(half); break;
+      case "u": by(-half); break;
+      case "G": scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); say("Bottom"); break;
+      case "]": case "}": var n = current(); if (n < ids.length - 1) go(ids[n + 1], n + 1); break;
+      case "[": case "{": var p = current(); if (p > 0) go(ids[p - 1], p - 1); else { scrollTo({ top: 0, behavior: "smooth" }); say("Top"); } break;
+      case "1": case "2": case "3": case "4": case "5": go(ids[+k - 1], +k - 1); break;
+      case "m": case "M": c.checked = !c.checked; c.dispatchEvent(new Event("change")); say(c.checked ? "Dark mode" : "Light mode"); break;
+      case "?": toggleHelp(); break;
+      case "Escape": toggleHelp(false); break;
+      default: done = false;
+    }
+    if (done) e.preventDefault();
   });
 })();
 </script>
