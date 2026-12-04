@@ -146,12 +146,6 @@
   /* section titles sit in a solid highlight so they stay readable over the bar fill */
   .bar > div > .bt { background: var(--fg); color: var(--sheet); padding: 1px 6px; margin-left: -2px; }
 
-  /* no dither: flat tints that stay the same at every zoom level */
-  :root { --d25: #E6E6E6; --a25: #EBEBEB; }
-  :root:has(.mode-cb:checked) { --d25: #2E2E2E; --a25: #242424; }
-  .bar > div { box-shadow: inset 5px 0 0 var(--fg); padding-left: calc(1.5ch + 5px); }
-  .mode-btn:hover { background: var(--d25); }
-
   /* old-terminal print: each line types out left to right in a few hard steps as it appears */
   [data-r] { animation: show 0s calc(420ms + var(--i) * var(--step)) forwards, type 140ms steps(7, end) calc(420ms + var(--i) * var(--step)) backwards; }
   @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
