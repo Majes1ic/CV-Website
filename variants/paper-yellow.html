@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Awdry. Paper Yellow.</title>
+<meta name="description" content="Tom Awdry: 2nd Line Helpdesk Engineer. Microsoft 365, Azure, Windows Server, networking.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/CommitMono-VF.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Commit Mono"; src: url("../fonts/CommitMono-VF.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+  :root {
+    --bg: #ECE7D4; --fg: #000000; --mid: #1f1f1f;
+    /* dithered fills, after commitmono.com: 25 / 50 / 75 % of the text colour */
+    --d25: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d50: repeating-conic-gradient(var(--fg) 0% 25%, transparent 0% 50%, var(--fg) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --d75: repeating-conic-gradient(transparent 0% 25%, var(--fg) 0% 100%) 1px .5px / 2px 2px;
+    --step: 38ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Commit Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-feature-settings: "ss01", "ss03", "ss04", "ss05";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--mid); color: var(--fg); }
+
+  /* links and highlights: dithered, then denser on hover, solid when pressed */
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { background: var(--d25); text-decoration: none; }
+  a:active, a:focus-visible { background: var(--fg); color: var(--bg); text-decoration: none; outline: none; }
+  .hl { background: var(--d25); padding: 0 1px; }
+  .inv { background: var(--fg); color: var(--bg); padding: 0 2px; }
+  .key { display: inline-block; border: 1px solid currentColor; padding: 0 .4ch; line-height: 1.2; margin: 0 .6ch .3em 0; white-space: nowrap; }
+
+  /* terminal-style load: a short "Loading..." then lines print top to bottom */
+  .boot { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; background: var(--bg); color: var(--fg);
+          font-size: 13px; animation: hide 0s 420ms forwards; pointer-events: none; }
+  .boot span::after { content: "..."; animation: dots 400ms steps(1) infinite; }
+  [data-r] { visibility: hidden; animation: show 0s calc(420ms + var(--i) * var(--step)) forwards; }
+  @keyframes show { to { visibility: visible; } }
+  @keyframes hide { to { visibility: hidden; } }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .boot { display: none; } [data-r] { visibility: visible; animation: none; } html { scroll-behavior: auto; }
+  }
+  .tag { position: fixed; right: 12px; bottom: 10px; z-index: 40; font-size: 11px; line-height: 15px; padding: 2px 6px;
+         background: var(--bg); color: var(--fg); border: 1px solid var(--fg); }
+  @media print {
+    .boot, .tag { display: none; } [data-r] { visibility: visible; animation: none; }
+    html, body { background: #fff; }
+  }
+
+  :root { --sheet: #FFFFFF; --line: #000000; --acc: #000000; --h1: #000000; --hlc: #000000;
+    --a25: repeating-conic-gradient(var(--acc) 0% 25%, transparent 0% 100%) 1px .5px / 2px 2px;
+    --a50: repeating-conic-gradient(var(--acc) 0% 25%, transparent 0% 50%, var(--acc) 0% 75%, transparent 0% 100%) 1px .5px / 2px 2px; }
+  ::selection { background: var(--acc); color: var(--sheet); }
+  .bar > div { background: var(--a25); }
+
+  body { font-size: 12px; line-height: 16px; padding: 28px 3ch 80px; }
+  .sheet { max-width: 1040px; margin: 0 auto; border: 1px solid var(--line); background: var(--sheet); }
+  .row { display: grid; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+  .row:first-child { border-top: 0; }
+  .row > div { padding: 6px 1ch; border-left: 1px solid var(--line); }
+  .row > div:first-child { border-left: 0; }
+  .lbl { text-transform: uppercase; letter-spacing: .06em; font-size: 10px; color: var(--mid); display: block; }
+  .head { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .head .st { color: var(--hlc); font-weight: 700; }
+  .title { grid-template-columns: 1fr; }
+  .title > div { padding: 22px 1ch 18px; }
+  h1 { margin: 0; font-weight: 600; font-size: clamp(32px, 6vw, 64px); line-height: 1; letter-spacing: -.02em; color: var(--h1); }
+  .sub { font-size: 16px; line-height: 22px; margin-top: 10px; }
+  .bar { grid-template-columns: 1fr; }
+  .bar > div { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 4px 1ch; }
+  .two { grid-template-columns: 24ch 1fr; }
+  .job { grid-template-columns: 16ch 22ch 1fr; }
+  .job ul { margin: 0; padding: 0; list-style: none; }
+  .job li { padding-left: 2ch; text-indent: -2ch; } .job li::before { content: "\25AA  "; white-space: pre; color: var(--hlc); }
+  .cert { grid-template-columns: repeat(7, 1fr); }
+  .cert > div { text-align: center; padding: 10px 0; font-weight: 600; }
+  .cert > div small { display: block; font-weight: 400; color: var(--mid); font-size: 10px; }
+  p { margin: 0 0 8px; } p:last-child { margin: 0; }
+  @media (max-width: 760px) {
+    .head, .two, .job { grid-template-columns: 1fr; } .row > div { border-left: 0; border-top: 1px dotted var(--line); }
+    .row > div:first-child { border-top: 0; } .cert { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* a backdrop behind the sheet so the page reads as paper on a desk */
+  body { padding-top: 72px; padding-bottom: 110px; }
+  /* page margins: the ruled grid sits inside a white paper margin */
+  .sheet { max-width: 1080px; border: 0; padding: 56px 64px 64px; }
+  .grid { border: 1px solid var(--line); }
+  .row > div { padding: 9px 1.5ch; }
+  .title > div { padding: 30px 1.5ch 26px; }
+  .bar > div { padding: 6px 1.5ch; }
+  .cert > div { padding: 14px 0; }
+  @media (max-width: 760px) {
+    body { padding-left: 12px; padding-right: 12px; padding-top: 60px; }
+    .sheet { padding: 20px 16px 24px; }
+    .row > div { padding: 8px 1.2ch; }
+  }
+  .boot { color: #000000; }
+  .sheet { box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.12); }
+  .lbl { color: var(--mid); font-weight: 600; }
+  .bar > div { font-size: 12.5px; }
+  .head .st { display: inline-block; background: #000000; color: #FFFFFF; padding: 0 4px; }
+  .cert > div { border-top: 4px solid #000000; }
+  .cert > div.ct { border-top-color: #000000; }
+  .cert > div small { color: var(--mid) !important; }
+  :root:has(.mode-cb:checked) { --bg: #1B1B1B; --sheet: #0B0B0B; --fg: #F2F2F2; --mid: #DADADA; --line: #F2F2F2; --h1: #FFFFFF; --acc: #F2F2F2; }
+  :root:has(.mode-cb:checked) .sheet { box-shadow: 0 0 0 1px #3a3b3c, 0 18px 50px rgba(0,0,0,.6); }
+  :root:has(.mode-cb:checked) .head .st { background: var(--fg); color: var(--sheet); }
+  :root:has(.mode-cb:checked) .cert > div { border-top-color: #F2F2F2; }
+  :root:has(.mode-cb:checked) .cert > div.ct { border-top-color: #F2F2F2; }
+  :root:has(.mode-cb:checked) .job li::before { color: #F2F2F2; }
+  :root:has(.mode-cb:checked) .boot { color: var(--fg); }
+
+  /* dark mode: a checkbox drives it, so the button works without JavaScript */
+  .mode-cb { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ctl { position: fixed; top: 16px; right: 16px; z-index: 45; display: flex; gap: 8px; }
+  .mode-btn { cursor: pointer; user-select: none; font: inherit; font-size: 12px; line-height: 16px; padding: 4px 8px;
+              background: var(--sheet); color: var(--fg); border: 1px solid var(--line); }
+  .keys-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .vhelp { position: fixed; top: 52px; right: 16px; z-index: 46; width: min(440px, calc(100vw - 32px));
+           background: var(--sheet); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.25); font-size: 12px; line-height: 16px; }
+  .vhelp[hidden] { display: none; }
+  .vhelp .vhead { display: flex; justify-content: space-between; padding: 6px 1.5ch; background: var(--d25); border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: .06em; }
+  .vhelp dl { display: grid; grid-template-columns: 12ch 1fr; gap: 6px 2ch; margin: 0; padding: 10px 1.5ch 12px; }
+  .vhelp dt { white-space: nowrap; } .vhelp dd { margin: 0; }
+  .vhelp .key { margin: 0 .4ch 0 0; }
+  .vstat { position: fixed; left: 16px; bottom: 14px; z-index: 45; font-size: 12px; line-height: 16px; padding: 3px 8px;
+           background: var(--fg); color: var(--sheet); visibility: hidden; }
+  .vstat.on { visibility: visible; }
+  @media (max-width: 760px) { .keys-btn { display: none; } }
+  @media print { .ctl, .vhelp, .vstat { display: none; } }
+  .mode-btn .key { margin: 0 .8ch 0 0; line-height: 14px; }
+  .mode-btn:hover { background: var(--d25), var(--sheet); }
+  .mode-cb:focus-visible + .mode-btn { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .mode-btn .to-light, :root:has(.mode-cb:checked) .mode-btn .to-dark { display: none; }
+  :root:has(.mode-cb:checked) .mode-btn .to-light { display: inline; }
+  @media print { .mode-btn { display: none; } }
+
+  /* section titles sit in a solid highlight so they stay readable over the bar fill */
+  .bar > div > .bt { background: var(--fg); color: var(--sheet); padding: 1px 6px; margin-left: -2px; }
+
+  /* highlighter yellow accents on crisp black and white; flat fills, no dither */
+  :root { --y: #FFD43B; --d25: var(--y); --a25: var(--y); }
+  :root:has(.mode-cb:checked) { --bg: #1B1A16; --d25: var(--y); --a25: var(--y); }
+  ::selection { background: var(--y); color: #000; }
+  .bar > div { color: #000; }
+  .bar > div > .bt { background: #000; color: var(--y); }
+  .head .st, :root:has(.mode-cb:checked) .head .st { background: var(--y); color: #000; }
+  .cert > div, .cert > div.ct, :root:has(.mode-cb:checked) .cert > div, :root:has(.mode-cb:checked) .cert > div.ct { border-top-color: var(--y); }
+  .job li::before, :root:has(.mode-cb:checked) .job li::before { color: #C99A00; }
+  a:hover { background: var(--y); color: #000; }
+  .vhelp .vhead { color: #000; }
+  .mode-btn:hover { background: var(--y); color: #000; }
+  .vstat { background: var(--y); color: #000; }
+
+  /* old-terminal print: each line types out left to right in a few hard steps as it appears */
+  [data-r] { animation: show 0s calc(420ms + var(--i) * var(--step)) forwards, type 140ms steps(7, end) calc(420ms + var(--i) * var(--step)) backwards; }
+  @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .cur { display: inline-block; width: 1ch; height: 1.1em; vertical-align: -3px; background: var(--fg); margin-left: 1ch; animation: blink 1s steps(1) infinite; }
+  @media (prefers-reduced-motion: reduce) { [data-r] { animation: none; clip-path: none; } .cur { animation: none; } }
+  @media print { [data-r] { clip-path: none; } .cur { display: none; } }
+</style>
+</head>
+<body>
+<div class="boot" aria-hidden="true"><span>Loading</span></div>
+<input type="checkbox" id="mode" class="mode-cb" aria-label="Dark mode">
+<div class="ctl">
+<button type="button" class="mode-btn keys-btn" id="keys-btn" aria-haspopup="dialog" title="Keyboard shortcuts (?)"><span class="key">?</span>Keys</button>
+<label for="mode" class="mode-btn" title="Toggle dark mode (M)"><span class="key">M</span><span class="to-dark">Dark mode</span><span class="to-light">Light mode</span></label>
+</div>
+<div class="vhelp" id="vhelp" role="dialog" aria-label="Keyboard shortcuts" hidden>
+  <div class="vhead"><b>Keyboard shortcuts</b><span>vim style</span></div>
+  <dl>
+    <dt><span class="key">j</span><span class="key">k</span></dt><dd>Scroll down / up</dd>
+    <dt><span class="key">d</span><span class="key">u</span></dt><dd>Half page down / up (also Ctrl-d / Ctrl-u)</dd>
+    <dt><span class="key">gg</span><span class="key">G</span></dt><dd>Top / bottom</dd>
+    <dt><span class="key">]</span><span class="key">[</span></dt><dd>Next / previous section (also } and {)</dd>
+    <dt><span class="key">1</span>&ndash;<span class="key">5</span></dt><dd>Jump to section</dd>
+    <dt><span class="key">yy</span></dt><dd>Copy email address</dd>
+    <dt><span class="key">m</span></dt><dd>Dark / light mode</dd>
+    <dt><span class="key">?</span><span class="key">Esc</span></dt><dd>Show / hide this list</dd>
+  </dl>
+</div>
+<div class="vstat" id="vstat" aria-live="polite"></div>
+<script>
+(function () {
+  var c = document.getElementById("mode"), s = null;
+  try { s = localStorage.getItem("mode"); } catch (e) {}
+  c.checked = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  c.addEventListener("change", function () { try { localStorage.setItem("mode", c.checked ? "dark" : "light"); } catch (e) {} });
+
+  var help = document.getElementById("vhelp"), stat = document.getElementById("vstat"), btn = document.getElementById("keys-btn");
+  var ids = ["profile", "skills", "experience", "education", "contact"], pending = "", pendT, statT;
+  function say(msg) { stat.textContent = msg; stat.classList.add("on"); clearTimeout(statT); statT = setTimeout(function () { stat.classList.remove("on"); }, 1600); }
+  function toggleHelp(show) { help.hidden = show === undefined ? !help.hidden : !show; }
+  btn.addEventListener("click", function () { toggleHelp(); });
+  function by(y) { scrollBy({ top: y, behavior: "instant" }); }
+  function go(id, i) { var el = document.getElementById(id); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); say((i + 1) + "/" + ids.length + "  " + el.textContent.replace(/^\s*\d+\s*/, "").trim()); } }
+  function current() { var n = -1; ids.forEach(function (id, i) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 40) n = i; }); return n; }
+
+  addEventListener("keydown", function (e) {
+    var k = e.key, t = e.target;
+    if (e.metaKey || e.altKey) return;
+    if (/^(TEXTAREA|SELECT)$/.test(t.tagName) || (t.tagName === "INPUT" && t !== c) || t.isContentEditable) return;
+    var half = innerHeight / 2, done = true;
+    if (e.ctrlKey) {
+      if (k === "d") by(half); else if (k === "u") by(-half); else return;
+      e.preventDefault(); return;
+    }
+    if (pending) {
+      var combo = pending + k; pending = ""; clearTimeout(pendT);
+      if (combo === "gg") { scrollTo({ top: 0, behavior: "smooth" }); say("Top"); e.preventDefault(); return; }
+      if (combo === "yy") {
+        var mail = "tom@awdry.uk";
+        if (navigator.clipboard) navigator.clipboard.writeText(mail).then(function () { say("\"" + mail + "\" yanked"); }, function () { say(mail); });
+        else say(mail);
+        e.preventDefault(); return;
+      }
+      if (combo === "]]") { k = "]"; } else if (combo === "[[") { k = "["; }
+    }
+    if (k === "g" || k === "y") { pending = k; pendT = setTimeout(function () { pending = ""; }, 700); e.preventDefault(); return; }
+    switch (k) {
+      case "j": by(64); break;
+      case "k": by(-64); break;
+      case "d": by(half); break;
+      case "u": by(-half); break;
+      case "G": scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); say("Bottom"); break;
+      case "]": case "}": var n = current(); if (n < ids.length - 1) go(ids[n + 1], n + 1); break;
+      case "[": case "{": var p = current(); if (p > 0) go(ids[p - 1], p - 1); else { scrollTo({ top: 0, behavior: "smooth" }); say("Top"); } break;
+      case "1": case "2": case "3": case "4": case "5": go(ids[+k - 1], +k - 1); break;
+      case "m": case "M": c.checked = !c.checked; c.dispatchEvent(new Event("change")); say(c.checked ? "Dark mode" : "Light mode"); break;
+      case "?": toggleHelp(); break;
+      case "Escape": toggleHelp(false); break;
+      default: done = false;
+    }
+    if (done) e.preventDefault();
+  });
+})();
+</script>
+<div class="sheet"><div class="grid"><div class="row head" data-r style="--i:0"><div><span class="lbl">Document</span>Curriculum vitae</div><div><span class="lbl">Subject</span>Tom Awdry</div><div><span class="lbl">Revision</span>2026.12</div><div><span class="lbl">Status</span><span class="st">Open to work</span></div></div>
+<div class="row title"><div><h1 data-r style="--i:1">Tom Awdry</h1><div class="sub" data-r style="--i:2">2nd Line Helpdesk Engineer &mdash; Woodingdean, East Sussex</div></div></div>
+<div class="row two" data-r style="--i:3"><div><span class="lbl">Summary</span></div><div>Escalation point for a team of ten 2nd line engineers, supporting hundreds of client environments across Microsoft 365, Azure, Windows Server and networking.</div></div>
+<div class="row two" data-r style="--i:4"><div><span class="lbl">Contact</span></div><div><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div></div>
+<div class="row bar" id="profile" data-r style="--i:5"><div><span class="bt">01 Profile</span></div></div>
+<div class="row two" data-r style="--i:6"><div><span class="lbl">About</span></div><div><p>I&rsquo;m a growth-driven individual with a vision of being involved in a brighter future, using my IT expertise to make meaningful, positive impacts on the world. I enjoy challenges, performing under pressure and making a difference where I can, with a strong customer-service focus.</p><p>Having spent time in IT at two MSPs supporting hundreds of unique environments for clients of many sizes across different sectors, as well as my own Linux setup at home, I have become an escalation point for my team of ten 2nd line engineers and am looking to continue this growth.</p><p>I&rsquo;m pursuing opportunities to be part of a team that values doing things properly.</p></div></div>
+<div class="row two" data-r style="--i:7"><div><span class="lbl">Interests</span></div><div>Sport &middot; Leading Scouts &middot; The sea &middot; Space and the future</div></div>
+<div class="row bar" id="skills" data-r style="--i:8"><div><span class="bt">02 Technical specification</span></div></div>
+<div class="row two" data-r style="--i:9"><div>Microsoft 365</div><div>Exchange Online, Entra ID, Intune, SharePoint, Teams, Defender</div></div>
+<div class="row two" data-r style="--i:10"><div>Windows Desktop</div><div>Software, driver and hardware troubleshooting. Application and device deployment through Autopilot</div></div>
+<div class="row two" data-r style="--i:11"><div>Windows Server &amp; AD</div><div>DC, Group Policy, DNS, DHCP, RDS (on-prem &amp; cloud), file services</div></div>
+<div class="row two" data-r style="--i:12"><div>Networking</div><div>VPNs, routing/switching, firewalls (incl. Cisco, UniFi, SonicWall, Aruba, DrayTek and MikroTik), VLANs</div></div>
+<div class="row two" data-r style="--i:13"><div>Domains</div><div>Email records (MX, SPF, DMARC, DKIM), A and CNAME management</div></div>
+<div class="row two" data-r style="--i:14"><div>Azure</div><div>VMs, AVD golden images, storage, identity, networking, app services</div></div>
+<div class="row two" data-r style="--i:15"><div>Scripting</div><div>PowerShell, Batch and shell scripting</div></div>
+<div class="row two" data-r style="--i:16"><div>Frameworks</div><div>Zero Trust, least privilege, RBAC and how they are implemented in a 365 environment</div></div>
+<div class="row two" data-r style="--i:17"><div>Documentation</div><div>In-house knowledge base articles for engineers, and client-facing documentation for projects to relieve pressure on the desk</div></div>
+<div class="row two" data-r style="--i:18"><div>Other</div><div>Escalation management, root cause analysis, incident prioritisation, managing client expectations, and technical communication with non-technical stakeholders</div></div>
+<div class="row bar" id="experience" data-r style="--i:19"><div><span class="bt">03 Employment history</span></div></div>
+<div class="row job" data-r style="--i:20"><div><span class="lbl">Period</span></div><div><span class="lbl">Organisation / role</span></div><div><span class="lbl">Notes</span></div></div>
+<div class="row job" data-r style="--i:21"><div>Sep 2025 &ndash;<br>Present</div><div><b>Focus Group</b><br>2nd Line Helpdesk Engineer</div><div><ul><li>Apply deep technical expertise across all IT areas to resolve complex major incidents and tickets escalated by 2nd line colleagues.</li><li>Mentor and train new and existing 2nd line engineers.</li><li>Support larger enterprise clients with more complex environments, adapting technical and communication approaches to different business needs and stakeholders.</li></ul></div></div>
+<div class="row job" data-r style="--i:22"><div>Oct 2024 &ndash;<br>Aug 2025</div><div><b>Trident</b><br>1st Line Helpdesk Consultant</div><div><ul><li>Completed multiple Microsoft (MS-900, AZ-900, AI-900, SC-200, AZ-104) and CompTIA (Network+, Security+) certifications alongside full-time work.</li><li>Attended client sites, gaining hands-on support experience and strengthening face-to-face client relationships.</li></ul></div></div>
+<div class="row job" data-r style="--i:23"><div>Oct 2023 &ndash;<br>Oct 2024</div><div><b>Trident</b><br>Apprentice Support Consultant</div><div><ul><li>Developed core ticket management and prioritisation skills within ITIL-aligned processes, triaging and managing workload in SLA-driven environments.</li><li>Built professional client communication skills, translating technical issues into clear, non-technical explanations.</li></ul></div></div>
+<div class="row job" data-r style="--i:24"><div>Jun 2022 &ndash;<br>Sep 2023</div><div><b>Montefiore Hospital</b><br>Theatre Healthcare Assistant</div><div><ul><li>Performed reliably under pressure in a fast-paced clinical environment where outcomes directly affected patients.</li><li>Worked as part of a multidisciplinary theatre team, contributing to smooth and safe patient operations.</li></ul></div></div>
+<div class="row bar" id="education" data-r style="--i:25"><div><span class="bt">04 Certification</span></div></div>
+<div class="row cert" data-r style="--i:26"><div class="ms">MS-900<small>Microsoft</small></div><div class="ms">AZ-900<small>Microsoft</small></div><div class="ms">AI-900<small>Microsoft</small></div><div class="ms">SC-200<small>Microsoft</small></div><div class="ms">AZ-104<small>Microsoft</small></div><div class="ct">Network+<small>CompTIA</small></div><div class="ct">Security+<small>CompTIA</small></div></div>
+<div class="row two" data-r style="--i:27"><div>Apprenticeship</div><div>Level 3 IT Support Technician. Distinction.</div></div>
+<div class="row two" data-r style="--i:28"><div>A-Levels</div><div>Computer Science, Physics, AS Psychology</div></div>
+<div class="row two" data-r style="--i:29"><div>GCSE</div><div>English 8, 8. Maths 7.</div></div>
+<div class="row bar" id="contact" data-r style="--i:30"><div><span class="bt">05 Contact</span></div></div>
+<div class="row two" data-r style="--i:31"><div><span class="lbl">Email</span></div><div><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div></div>
+<div class="row two" data-r style="--i:32"><div><span class="lbl">End of document</span></div><div>Tom Awdry &middot; Woodingdean, East Sussex, UK<span class="cur" aria-hidden="true"></span></div></div></div></div>
+<div class="tag">Variant 14 / 14 &middot; Paper Yellow &middot; <a href="./">all variants</a> &middot; <a href="../">live CV</a></div>
+</body>
+</html>
