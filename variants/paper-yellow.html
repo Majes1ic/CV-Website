@@ -68,11 +68,11 @@
   .row > div:first-child { border-left: 0; }
   .lbl { text-transform: uppercase; letter-spacing: .06em; font-size: 10px; color: var(--mid); display: block; }
   .head { grid-template-columns: 1fr; }
-  .head > div { display: flex; align-items: baseline; gap: 1.5ch; white-space: nowrap; }
-  .head .lbl { display: inline; margin: 0; }
   .head .st { color: var(--hlc); font-weight: 700; }
   .title { grid-template-columns: 1fr; }
-  .title > div { padding: 22px 1ch 18px; }
+  .title > div { padding: 22px 1ch 18px; position: relative; }
+  .title .head { position: absolute; top: 14px; right: 1.5ch; }
+  @media (max-width: 760px) { .title .head { position: static; display: block; margin-top: 10px; } }
   h1 { margin: 0; font-weight: 600; font-size: clamp(32px, 6vw, 64px); line-height: 1; letter-spacing: -.02em; color: var(--h1); }
   .sub { font-size: 16px; line-height: 22px; margin-top: 10px; }
   .bar { grid-template-columns: 1fr; }
@@ -246,8 +246,7 @@
   });
 })();
 </script>
-<div class="sheet"><div class="grid"><div class="row head" data-r style="--i:0"><div><span class="st">Open to work</span></div></div>
-<div class="row title"><div><h1 data-r style="--i:1">Tom Awdry</h1><div class="sub" data-r style="--i:2">2nd Line Helpdesk Engineer &mdash; Woodingdean, East Sussex</div></div></div>
+<div class="sheet"><div class="grid"><div class="row title"><div><h1 data-r style="--i:0">Tom Awdry</h1><div class="sub" data-r style="--i:1">2nd Line Helpdesk Engineer &mdash; Woodingdean, East Sussex</div><span class="head"><span class="st" data-r style="--i:2">Open to work</span></span></div></div>
 <div class="row two" data-r style="--i:3"><div><span class="lbl">Summary</span></div><div>Escalation point for a team of ten 2nd line engineers, supporting hundreds of client environments across Microsoft 365, Azure, Windows Server and networking.</div></div>
 <div class="row two" data-r style="--i:4"><div><span class="lbl">Contact</span></div><div><a href="mailto:tom@awdry.uk">tom@awdry.uk</a></div></div>
 <div class="row bar" id="profile" data-r style="--i:5"><div><span class="bt">01 Profile</span></div></div>
