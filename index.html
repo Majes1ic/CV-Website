@@ -171,7 +171,7 @@
     <dt><span class="key">d</span><span class="key">u</span></dt><dd>Half page down / up (also Ctrl-d / Ctrl-u)</dd>
     <dt><span class="key">gg</span><span class="key">G</span></dt><dd>Top / bottom</dd>
     <dt><span class="key">]</span><span class="key">[</span></dt><dd>Next / previous section (also } and {)</dd>
-    <dt><span class="key">1</span>&ndash;<span class="key">5</span></dt><dd>Jump to section</dd>
+    <dt><span class="key">1</span>&ndash;<span class="key">4</span></dt><dd>Jump to section</dd>
     <dt><span class="key">yy</span></dt><dd>Copy email address</dd>
     <dt><span class="key">m</span></dt><dd>Dark / light mode</dd>
     <dt><span class="key">?</span><span class="key">Esc</span></dt><dd>Show / hide this list</dd>
@@ -186,7 +186,7 @@
   c.addEventListener("change", function () { try { localStorage.setItem("mode", c.checked ? "dark" : "light"); } catch (e) {} });
 
   var help = document.getElementById("vhelp"), stat = document.getElementById("vstat"), btn = document.getElementById("keys-btn");
-  var ids = ["profile", "skills", "experience", "education", "contact"], pending = "", pendT, statT;
+  var ids = ["profile", "skills", "experience", "education"], pending = "", pendT, statT;
   function say(msg) { stat.textContent = msg; stat.classList.add("on"); clearTimeout(statT); statT = setTimeout(function () { stat.classList.remove("on"); }, 1600); }
   function toggleHelp(show) { help.hidden = show === undefined ? !help.hidden : !show; }
   btn.addEventListener("click", function () { toggleHelp(); });
@@ -223,7 +223,7 @@
       case "G": scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); say("Bottom"); break;
       case "]": case "}": var n = current(); if (n < ids.length - 1) go(ids[n + 1], n + 1); break;
       case "[": case "{": var p = current(); if (p > 0) go(ids[p - 1], p - 1); else { scrollTo({ top: 0, behavior: "smooth" }); say("Top"); } break;
-      case "1": case "2": case "3": case "4": case "5": go(ids[+k - 1], +k - 1); break;
+      case "1": case "2": case "3": case "4": go(ids[+k - 1], +k - 1); break;
       case "m": case "M": c.checked = !c.checked; c.dispatchEvent(new Event("change")); say(c.checked ? "Dark mode" : "Light mode"); break;
       case "?": toggleHelp(); break;
       case "Escape": toggleHelp(false); break;
@@ -261,9 +261,7 @@
 <div class="row two" data-r style="--i:27"><div>Apprenticeship</div><div>Level 3 IT Support Technician. Distinction.</div></div>
 <div class="row two" data-r style="--i:28"><div>A-Levels</div><div>Computer Science, Physics, AS Psychology</div></div>
 <div class="row two" data-r style="--i:29"><div>GCSE</div><div>English 8, 8. Maths 7.</div></div>
-<div class="row bar" id="contact" data-r style="--i:30"><div><span class="bt">05 Contact</span></div></div>
-<div class="row two" data-r style="--i:31"><div><span class="lbl">Location</span></div><div>Woodingdean, East Sussex, UK</div></div>
-<div class="row two" data-r style="--i:32"><div><span class="lbl">End of document</span></div><div>Tom Awdry<span class="cur" aria-hidden="true"></span></div></div></div></div>
+<div class="row two" data-r style="--i:30"><div><span class="lbl">End of document</span></div><div>Tom Awdry<span class="cur" aria-hidden="true"></span></div></div></div></div>
 
 </body>
 </html>
